@@ -10,6 +10,8 @@ The aim is that you can see at a glance whether something needs doing, understan
 
 ## Reading the results
 
+**Expect findings, even if you look after the computer well.** Checking every corner automatically turns up the dust every system collects over the years: packages left from an older release, a folder that got a second name when the language was changed, a service that came switched on with something you installed. Even a fresh installation can give warnings, since a distribution's defaults are not always the good practice gAudit checks against. A finding is not a mark against you or the one who set the computer up; it is a place to look, with an explanation of what it is and what can be done. And where you have chosen something on purpose that differs from the good practice, such as installing updates by hand or sharing a folder, gAudit cannot know your reasons: it then gives a *recommendation* rather than a warning, and keeping your choice is fine.
+
 **Home** gives you the overall picture: a shield at the top, and below it one group per check (Updates, Private Files, Firewall and so on). Each group shows only what needs attention, summed up ("2 security updates are waiting"), or a single row saying nothing does. The arrow beside a group's title opens that check's full report. Home is kept short on purpose, so that what it shows is worth acting on.
 
 **A report** lists everything the check looked at, each row with a symbol:
