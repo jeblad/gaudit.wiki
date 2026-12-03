@@ -6,25 +6,29 @@ The aim is that you can see at a glance whether something needs doing, understan
 
 **About the language.** gAudit and this wiki use plain words on purpose, so that most people can follow them. If you work with computers for a living, some of it may read as simplified; that is a choice, not a mistake. Plain does not mean vague, though: each term is used for one thing only, and a word that has a precise meaning in the field is used with that meaning.
 
-*This wiki describes gAudit 0.1.x. Anyone can edit it: if something here is hard to follow, please rewrite it.*
+## Where to start
 
-## Reading the results
+Open gAudit and look at the shield at the top. It tells you at a glance whether the checks found something. Under it, each check has a group with one row for each thing it looked at, and the warnings are the place to start. Press the arrow beside a group's title to open that check's full report. A row with a warning leads to a page that says what is wrong, what you can do about it, and why. Many of those pages end in *Read more*, which brings you to the page here that covers that kind of problem.
 
-**Expect findings, even if you look after the computer well.** Checking every corner automatically turns up the dust every system collects over the years: packages left from an older release, a folder that got a second name when the language was changed, a service that came switched on with something you installed. Even a fresh installation can give warnings, since a distribution's defaults are not always the good practice gAudit checks against. A finding is not a mark against you or the one who set the computer up; it is a place to look, with an explanation of what it is and what can be done. And where you have chosen something on purpose that differs from the good practice, such as installing updates by hand or sharing a folder, gAudit cannot know your reasons: it then gives a *recommendation* rather than a warning, and keeping your choice is fine.
+**Expect findings, even if you look after the computer well.** Checking every corner automatically turns up the dust every system collects over the years: packages left from an older release, a folder that got a second name when the language was changed, a service that came switched on with something you installed. Even a fresh installation can give warnings, since a distribution's defaults are not always the good practice gAudit checks against. A finding is not a mark against you or the one who set the computer up. It is a place to look.
 
-**Home** gives you the overall picture: a shield at the top, and below it one group per check (Updates, Private Files, Firewall and so on). Each group shows only what needs attention, summed up ("2 security updates are waiting"), or a single row saying nothing does. The arrow beside a group's title opens that check's full report. Home is kept short on purpose, so that what it shows is worth acting on.
+Some choices differ from the good practice for a reason gAudit cannot know, such as installing updates by hand. For those it gives a *recommendation* instead of a warning, and keeping your choice is fine. Other findings are warnings whatever the reason, such as a shared folder that anyone on the network can change. What decides is who can reach what, not how the computer is used.
 
-**A report** lists everything the check looked at, each row with a symbol:
+## What the symbols mean
 
-- **Warning**: something is wrong. The row leads to a page that explains it and shows how to fix it;
-- **Recommendation** (an information mark): something that may be off for a good reason, such as installing updates yourself. gAudit mentions it in the report and leaves it there; it never shows on Home;
-- **Check mark**: fine;
-- **Question mark**: gAudit tried and could not find out;
-- **Not supported on this system yet**: gAudit cannot check this on your system. That is not the same as *unknown*.
+Each row has a symbol in front of it:
 
-**A green shield means "no signs found", not "the computer is clean".** gAudit checks what it knows to check, the way it knows. Something it does not look for, or something hidden well enough, stays out of sight. Keep doing the usual things: install updates, use good passwords, be careful with what you download.
+- **Warning**: something is wrong, and the row leads to a page that explains it;
+- **Recommendation** (an information mark): something that may be as it is for a good reason. It never makes the shield worse;
+- **Check mark**: fine, and shown so that you can see what is in order too;
+- **Question mark** (unknown): gAudit tried and could not find out;
+- **Not supported on this system yet**: gAudit cannot check this on your system, which is different from *unknown*, where it tried and could not find out.
 
-**The report level**, the choice right below *This computer* on Home, decides how much is checked when gAudit opens. *Quick* reads only what any user can read. Higher levels add checks that need **administrator rights**: the right to read and change the parts of the system that belong to everyone, not just to you. Such a check waits until you use the switch beside the title, which asks for your password.
+**A shield with a check mark means "no signs found", not "the computer is clean".** gAudit checks what it knows to check, the way it knows. Something it does not look for, or something hidden well enough, stays out of sight. Keep doing the usual things: install updates, use good passwords, be careful with what you download.
+
+## How much is checked
+
+The **report level**, a choice in the bar at the top of the window, decides how much is checked when gAudit opens and when you pick a level. *Quick* is the default, and as a rule it reads only what any user can read. The higher levels add more, and some checks then need **administrator rights**, which is the right to read and change the parts of the system that belong to everyone, not just to you. Such a check waits until you press the switch in the bar at the top. That switch is the only place gAudit asks for your password.
 
 ## Why gAudit does what it does
 
@@ -32,23 +36,28 @@ See [[Principles]] for the rules behind gAudit's choices: why it never installs 
 
 ## The checks
 
+- [[This Computer|This-Computer]]: what gAudit says about itself and the computer it runs on
 - [[Updates]]: whether the computer gets updates, and where they come from
   - [[Packages Without a Source|Updates-Packages-Without-a-Source]]
   - [[Programs You Update Yourself|Updates-Programs-You-Update-Yourself]], such as Zoom and Discord
   - [[Software Sources|Updates-Software-Sources]]
 - [[Private Files|Private-Files]]: whether others can read your passwords, keys and the like
 - [[Firewall]]: whether incoming traffic meets a firewall
-- [[Flatpak]] and [[Snap]]: apps that are no longer kept up to date
+- [[Cloud Services|Cloud-Services]]: programs that keep a copy of your files with a cloud service, and who can read them there
+- [[Flatpak]] and [[Snap]]: what apps may reach, and whether they are kept up to date
+- [[AppImage]]: programs in a single file, and how old each is
+
+Problems that several checks share have pages of their own, reached from each check: [[Automatic Updates|Automatic-Updates]], [[What a Sandbox Lets Through|What-a-Sandbox-Lets-Through]], [[Software That Lost Its Source of Updates|Software-That-Lost-Its-Source-of-Updates]], [[Left Behind|Left-Behind]], [[Software That Is Missing|Software-That-Is-Missing]] and [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]].
 
 ## Something looks wrong?
 
-Before opening an issue, look at the page for the check in question. Each one explains how its rules apply to common cases, and many results that look like mistakes are deliberate. Discord is never installed, for one, because it does not sign its package.
+Before opening an issue, look at the page for the check in question. Each one explains how its rules apply to common cases, and many results that look like mistakes are deliberate. gAudit never installs Discord for you, for one, because Discord does not sign its package.
 
 If it still looks wrong, please [open an issue](https://github.com/jeblad/gaudit/issues) and include:
 
 - which check and which row;
 - what gAudit says, and what you expected;
-- your distribution and its version (the *This computer* row on Home shows it);
+- your distribution and its version (the *This computer* row on the app's Home page shows it);
 - for a package, the output of `dpkg -s <package> | grep -E '^(Version|Maintainer)'` (on Debian and Ubuntu).
 
 Please leave out anything private, such as file names in your home folder.

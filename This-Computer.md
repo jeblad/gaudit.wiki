@@ -1,5 +1,3 @@
-*This page describes gAudit 0.1.x.*
-
 The first group on Home, **This computer**, says which computer gAudit is looking at, and how far it can trust itself while it does. It has up to three rows.
 
 ## The computer

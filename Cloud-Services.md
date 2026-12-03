@@ -1,34 +1,31 @@
-*This page describes gAudit 0.1.x.*
+## What Cloud Services is here
 
-Cloud Services finds the programs that keep a copy of your files with a **cloud service** (Dropbox, Google Drive, OneDrive, Nextcloud, Jottacloud and others), and says who can read what is sent there.
+Cloud Services looks for the programs on your computer that keep a folder in step with a cloud service, such as Dropbox, Google Drive, OneDrive, Nextcloud or Jottacloud, and says who can read what they send away. It reads each program's own settings and never starts the program.
 
-A cloud service keeps your files on its own computers, so you can reach them from anywhere and share them. A program on your computer keeps a folder **in step** with it: what you put in the folder is sent to the service, and what changes there comes back. Whoever runs the service, the **provider**, can read your files unless they are **encrypted** before they leave your computer, with a key only you have.
+## The problem it is meant to solve
 
-*The aim:* that you know which of your folders leave the computer, where they go, and who can read them there.
+A cloud service keeps your files on someone else's computers. That is what makes them reachable from anywhere, and it is also why the service matters: whoever runs it can read your files, unless they were encrypted on your computer before they left, with a key only you have. Most people do not know which of their folders leave the computer, where they go, or who can read them there. The program does not judge the service. It tells you which folders leave, and what is known about who can read them, so you can decide whether that suits what you keep in them.
 
-## What the report rests on
+## The systems it uses
 
-The program looks for known programs, in places it knows of, typically where they keep their settings and folders. A program it does not know, or one set up in an unusual way, is not found. A report with nothing found only means that the program found nothing; a cloud storage program may still be there. The report says so at the top, and its *Read more* leads here.
+A **cloud service** keeps your files on a company's computers, and the **provider** is whoever runs them. A **sync client** is the program on your computer that keeps a folder in step with the service: what you put in the folder is sent up, and what changes there comes back. Most services have their own, and some have clients made by others.
 
-Each group in the report has its own page with its rules:
+Whether the provider can read your files depends on the **encryption**. Some services encrypt before the files leave your computer, with a key only you hold. Most do not, and a few leave the choice to you.
 
-- [[Cloud Services on This Computer|Cloud-Services-Found]]: which programs and folders, and how each is judged;
-- [[Mounted at Login|Cloud-Services-Mounted-at-Login]]: cloud folders that are connected each time you log in;
-- [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]: files at a service outside the encrypted folder;
-- [[Secrets in Cloud Folders|Cloud-Services-Secrets]]: keys and stored logins where a cloud service gets them;
-- [[Where the Cloud Folders Are|Cloud-Services-Where-the-Folders-Are]]: whether the cloud folders are gathered in one place.
+**rclone** is a program that can connect to many services, and can encrypt before anything leaves. It can show a service as a folder on your computer, which is called **mounting** it. When you set up encryption with it, one account becomes two folders, called **disks** here: a *private* one whose files are encrypted before they leave, and a *shareable* one that is the account as it is.
 
-The report's levels only add groups: a *Quick* report has some of them, *Thorough* has more. Where a group behaves differently at a level, its page says so.
+The program also looks at where the cloud folders are. Gathered under one folder, usually `~/Cloud`, the **gathering folder**, they give you one place to see what leaves.
 
-## Set Up With rclone
+## What the report covers
 
-Beside the report, the plugin has a page that helps you set up a cloud service with **rclone**, a program whose source code is open, that the system keeps up to date, that logs in on your computer only, and that can encrypt your files before they leave. rclone is one way among several: a service's own program, a program made by others, or what your desktop has built in can do the same, and the report finds those too.
+The program looks for programs it knows, in the places where they keep their settings and folders. A program it does not know, or one set up in an unusual way, is not found. A report with nothing found therefore only means that nothing was found, and a cloud storage program may still be there. The report says so at the top, and its *Read more* brings you here.
 
-You run rclone's own commands yourself, in a terminal; the page shows what to answer to each question. The program writes nothing but the small service file that connects the folder at each login, and only when you press the button.
+Each group leads to a page about one kind of problem:
 
-With encryption, an account becomes two folders, called **disks** here:
+- [[Cloud Services on This Computer|Cloud-Services-Found]]: the programs and folders themselves, and who can read them;
+- [[Mounted at Login|Cloud-Services-Mounted-at-Login]]: folders that are connected each time you log in;
+- [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]: files at a service outside its encrypted folder;
+- [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]]: keys and stored logins that ended up in a cloud folder;
+- [[Where the Cloud Folders Are|Cloud-Services-Where-the-Folders-Are]]: whether the folders are kept in one place.
 
-- a **private** disk, `Dropbox (private)`: what you put there is encrypted before it leaves, so the provider sees only that files are there and how large they are;
-- a **shareable** disk, `Dropbox (shared folder)`: the account as it is, which the provider can read and others can share with you.
-
-Each disk is named with its kind, so you see which one you are saving to. The program never moves files between them: you do that yourself, in the file manager.
+The higher report levels add groups. Where a group behaves differently at a level, its page says so. Beside the report there is also a page that helps you set up a service with rclone: [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]].

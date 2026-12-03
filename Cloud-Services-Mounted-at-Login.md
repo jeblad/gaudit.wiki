@@ -1,23 +1,21 @@
-*This page describes gAudit 0.1.x.* Part of [[Cloud Services]].
+Part of [[Cloud Services]].
 
-rclone can show a cloud service as a folder on your computer. Connecting it is called **mounting**. A mount started by hand ends when you log out, and until it is mounted again, the folder is an ordinary empty folder: what you put there stays on your computer, unencrypted, and is hidden once the mount comes back. So a small **service file** (a systemd user unit) can mount it each time you log in.
+## The problem
 
-This group lists those service files, and the services rclone reaches that nothing mounts.
+rclone can show a cloud service as a folder on your computer, which is called **mounting** it. A mount you start by hand ends when you log out. Until it is mounted again, the folder is an ordinary empty folder, and whatever you put there stays on your computer, unencrypted, and is hidden when the mount comes back. This page is about the small **service file** that mounts the folder each time you log in, and about the services that rclone reaches but that nothing mounts at login.
 
-## Where the program looks
+## What you can do
 
-The service files named `rclone-*.service` in `~/.config/systemd/user` that run `rclone mount`, where each mounts, whether it is **switched on** (started at login), and whether the folder is mounted now, from the computer's list of mounts.
+Open the row for the service file you want to change. The page shows what the file does now, and its action is the change from the state it is in: *Switch Off* when it is on, *Switch On* when it is off. *Undo* puts it back. The program runs `systemctl --user` for that one file, as you, and asks for no password.
 
-## How each row is judged
+Close any windows that show the folder before you switch it off, since a folder in use is let go only when nothing uses it.
 
-- **Fine** when it is switched on and mounted.
-- **A warning** when it is switched on but not mounted: what is put in the folder now stays on this computer, unencrypted. This also reaches Home.
-- **Said, not warned about,** when it is switched off and not mounted: that is your choice.
-- **A recommendation** when it is mounted now but switched off: it will not be mounted at the next login.
-- **A recommendation** when rclone reaches a service but nothing mounts it at login.
+A service rclone reaches with nothing that mounts it at login is a recommendation. If you want one, use [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]], which can write the file after you press the button.
 
-## Switching one on or off
+## Why a row is judged as it is
 
-Each row leads to a page for that service file. Its action is the change from the state the file is in: *Switch Off* when it is on, *Switch On* when it is off. *Undo* puts it back. The program runs `systemctl --user` for that one file, as you, and asks for no password. Close windows that show the folder before switching it off: a folder in use is let go only when nothing uses it.
+The program reads the files named `rclone-*.service` in `~/.config/systemd/user` that run `rclone mount`, finds where each mounts, whether it is **switched on**, which means started at login, and whether the folder is mounted now, from the computer's own list of mounts.
 
-A service file the program makes also keeps the folder **read-only** while nothing is mounted, so nothing is saved there by mistake, and clears a mount left behind before it starts again.
+A service file that is on and mounted is fine. One that is on but not mounted is a warning, since what you put in the folder now stays on this computer unencrypted, and the warning reaches Home. One that is off and not mounted is your choice, so it is only stated. One that is mounted now but off is a recommendation, because it will not be mounted at the next login.
+
+A service file made by the program also keeps the folder read-only while nothing is mounted, so nothing is saved there by mistake, and it clears a mount left behind before it starts again.
