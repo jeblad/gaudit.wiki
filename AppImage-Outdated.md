@@ -2,24 +2,26 @@ Part of [[AppImage]].
 
 ## The problem
 
-An AppImage that was built a long time ago, and that nothing updates, has missed the fixes made since. This page is about AppImages built six months ago or more, and about what you can do for them. It covers the ones the report calls overdue for an update and the ones that seem abandoned.
+An **AppImage** (a standalone application file) that was built a long time ago—and has nothing updating it—has missed every security and bug fix released since. This page covers AppImages built six months ago or more: both those gAudit flags as overdue for an update and those that appear abandoned.
 
 ## What you can do
 
-Start by looking for the same program in a form the system keeps updated. A package from your distribution, from the program's own software source, a Flatpak or a snap are all good, since the system then updates the program together with everything else. If you find one, use it in place of the AppImage.
+First, check whether the application is available in a format your system keeps up to date automatically. A **package** from your distribution or from the developer's own **software source**, or a **Flatpak** or **snap**, is usually better because your system updates it alongside everything else. If one is available, switch to that instead of the AppImage.
 
-The page for each AppImage helps you look. It shows a link to the program's home page when the file names one, and a link to the place its updates come from when the file says so, for example the releases of a project on GitHub. The program makes no request itself. The links open in your browser when you click them. When the file names no place at all, the page offers two searches in your browser instead, one in the AppImage catalogue and one on the web. The program cannot tell which result is the project's, so that is for you to judge.
+The detail page for each AppImage in gAudit's report helps you check. It provides a link to the application's home page when the file includes one, and a link to its update location (such as a GitHub releases page) if specified. gAudit makes no network requests on its own—links open in your browser only when you click them. When the file contains no address at all, the page offers two browser searches instead: one in the AppImage catalog and one on the web. gAudit cannot verify which search result is the official project, so you need to judge that yourself.
 
-If there is no such form, download the newest AppImage from the program's own site and use it in place of the old one. The new file will grow old in the same way, so this is a way to catch up, not a lasting fix.
+If no automatically updated package exists, download the latest AppImage from the project's official site and use it instead of the old file. Because the new copy will also age in the same way, downloading a new file is a temporary catch-up rather than a permanent fix.
 
-If the file has update information, the page for it shows that information exactly as the file writes it, and the command for a tool that can use it. The tool is AppImageUpdate, from the AppImage project. You download it from the project's releases page and make it executable. The project's documentation says it saves the new version beside the old one and leaves the old one untouched. It checks that what it downloads is intact. It does not check who made it, so use it only for a program you trust. The program never runs the tool. It knows nothing about the program, and there is no signature to check who made the update, so running it is your own responsibility.
+If the file includes **update information**, its page displays that text exactly as stored in the file along with the command for **AppImageUpdate** (a tool from the AppImage project that reads it). To use it, you download AppImageUpdate from the project's releases page and make it executable. According to its documentation, AppImageUpdate saves the new version beside the old one without deleting the old file, and verifies that the download is intact—though it does not verify who built it, so use it only for applications you trust. gAudit never runs AppImageUpdate for you: it knows nothing about the target application, and without a verified signature, running updates is your own responsibility.
 
-The program removes nothing, and it does not tell you to remove anything.
+gAudit never removes files and never tells you to delete anything.
 
-## Why it is graded as it is
+## Why rows are graded this way
 
-The check reads when the AppImage was built, from the date of its root folder inside the file. The date of the file itself is not used, because copying and downloading change it.
+gAudit reads when an AppImage was built from the timestamp of the root folder inside the file. It ignores the file's timestamp on disk, because copying or downloading changes that.
 
-Under six months, the report only states the age. From six months, it recommends updating. The programs an AppImage is made from tend to release about every six months, so a new version should be out. From a year, it warns that the program seems abandoned: two such periods have passed with nothing new.
+- **Under six months:** the report simply lists the age as information.
+- **Six months or older:** gAudit shows a **recommendation** to update, since many projects release updates roughly every six months and a newer version may be out.
+- **One year or older:** gAudit shows a **warning** that the application may be abandoned, since two release cycles have passed with nothing newer found.
 
-What the program knows is the age of your copy, not of the project. Without the network, an abandoned program cannot be told apart from an old copy of a program that is still maintained, and the report says both. That is why the row says that nothing newer is known here, and does not say that none exists.
+gAudit only knows the age of your local file, not the state of the upstream project. Without checking over the network, an abandoned project looks identical to an outdated local copy of an active project—and the report notes both possibilities. That is why the row says nothing newer is known here, rather than claiming no newer version exists.

@@ -5,18 +5,11 @@
 **[[This Computer|This-Computer]]**
 
 **Checks**
+- [[Private Files|Private-Files]]
 - [[Updates]]
   - [[Packages Without a Source|Updates-Packages-Without-a-Source]]
   - [[Programs You Update Yourself|Updates-Programs-You-Update-Yourself]]
   - [[Software Sources|Updates-Software-Sources]]
-- [[Private Files|Private-Files]]
-- [[Cloud Services|Cloud-Services]]
-  - [[On This Computer|Cloud-Services-Found]]
-  - [[Mounted at Login|Cloud-Services-Mounted-at-Login]]
-  - [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]
-  - [[Where the Folders Are|Cloud-Services-Where-the-Folders-Are]]
-  - [[Set Up With rclone|Cloud-Services-Set-Up-With-rclone]]
-- [[Firewall]]
 - [[Flatpak]]
 - [[Snap]]
 - [[AppImage]]
@@ -25,6 +18,13 @@
   - [[No Signature|AppImage-Signatures]]
   - [[No Update Information|AppImage-Update-Information]]
   - [[Unknown Age|AppImage-Age-Not-Known]]
+- [[Firewall]]
+- [[Cloud Services|Cloud-Services]]
+  - [[On This Computer|Cloud-Services-Found]]
+  - [[Mounted at Login|Cloud-Services-Mounted-at-Login]]
+  - [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]
+  - [[Where the Folders Are|Cloud-Services-Where-the-Folders-Are]]
+  - [[Set Up With rclone|Cloud-Services-Set-Up-With-rclone]]
 
 **Kinds of problem**
 - [[Automatic Updates|Automatic-Updates]]

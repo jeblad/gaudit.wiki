@@ -1,23 +1,23 @@
 ## The problem
 
-Software stays safe through a steady stream of fixes from whoever maintains it. When that stream no longer reaches your computer, the software goes on working but its flaws stay. The reasons differ, and the report says which one applies. What they share is that the channel to the maintainer is cut. This page is about software in that state, and about what you can do for it.
+Software stays secure through a steady flow of fixes from whoever maintains it. When that link is broken, the program keeps running, yet any security flaws remain unpatched. The exact cause varies—and gAudit's report states which one applies—but in every case the path to updates is cut off. This page explains those cases for **Flatpak** and **Snap** and what you can do about them.
 
 ## What you can do
 
-The program never asks over the network, so it only knows what is on the computer. What fits depends on the case.
+gAudit never makes network requests for these checks, so it reports only what can be seen on your computer. The right step depends on the case:
 
-**A Flatpak app that has reached its end of life, or that is no longer offered.** End of life means that its developers have stopped fixing it, and no longer offered means that the store it was installed from has dropped it. It still works, but nobody fixes it any more. Look for a replacement from another source, and remove the old one when you have one. The page for an app says so, and removing it is your choice.
+**A Flatpak app that has reached its end of life, or is no longer offered.** *End of life* means its maintainers have stopped issuing fixes; *no longer offered* means the store (**remote**) you installed it from has removed it. The app still works, but no security updates will arrive. Look for an alternative from an active source, and remove the old app once you have replaced it. The app's detail page explains this; removing it is your choice.
 
-**A Flatpak runtime installed from a remote that no longer has it.** A runtime is what an app stands on, and a remote is a store of apps and runtimes. If another remote you have set up offers the same runtime, the page gives the command that moves it there, `flatpak install --reinstall` with the remote and the runtime's name.
+**A Flatpak runtime installed from a remote that no longer carries it.** A **runtime** is the shared set of libraries an app depends on, and a **remote** is an app store such as Flathub. If another remote you already have configured offers that exact runtime, the detail page provides the command to switch it over: `flatpak install --reinstall` with the remote and runtime name.
 
-**A runtime at its end of life that nothing uses.** `flatpak uninstall --unused` removes it. A runtime that Flatpak was told to keep, which is called pinned, is kept by that command, so the page gives a separate command for that part. See [[Left Behind|Left-Behind]] for removing parts.
+**An unused runtime at its end of life.** `flatpak uninstall --unused` removes unused runtimes. If Flatpak was told to keep a runtime—known as *pinning* it—that command leaves it alone, so the page provides a separate command to remove it. See [[Left Behind|Left-Behind]] for more on removing leftover parts.
 
-**A snap installed from a file.** It was never refreshed and the store did not sign it. `sudo snap refresh --amend` makes it a store snap. The report counts it as a warning.
+**A snap installed from a local file.** A snap installed manually from a `.snap` file is never refreshed automatically and was not verified by the Snap Store. Running `sudo snap refresh --amend` switches it to track the store instead. gAudit counts locally installed snaps as a **warning**.
 
-**A snap held back from updates.** `sudo snap refresh --unhold` ends the hold. A hold without an end is a warning, and a hold for now is only a recommendation, since you may have a reason.
+**A snap held back from updates.** `sudo snap refresh --unhold` lifts the update hold. An indefinite hold raises a **warning**, whereas a temporary hold is only a **recommendation** (a note rather than a warning), since you may have paused updates briefly on purpose.
 
-## Why the program reads it this way
+## Why gAudit checks this offline
 
-An app or runtime can be cut off in three ways. A runtime reaches its **end of life**, so every app on it goes without security updates. The remote an app was installed from can stop offering it, which the program reads from the list Flatpak kept at its last look for updates. Or a runtime was installed from a remote that does not have it any more, so Flatpak never finds an update. It never asks over the network, since that would also tell a remote which programs you have installed.
+A Flatpak app or runtime can lose updates in three ways: its runtime reaches **end of life** (leaving every app on it without security fixes), the remote drops the app (which gAudit detects from the store list Flatpak cached the last time it checked for updates), or a runtime points to a remote that no longer provides it. gAudit reads those cached lists locally and never queries a remote over the network, because doing so would tell the remote which apps you have installed.
 
-A package from the distribution that no software source offers is the same problem in another system, covered under [[Updates]].
+Regular distribution packages that no software source offers have the same root cause in a different system; see [[Updates]] and [[Packages Without a Source|Updates-Packages-Without-a-Source]].

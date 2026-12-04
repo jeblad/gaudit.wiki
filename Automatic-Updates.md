@@ -1,21 +1,21 @@
 ## The problem
 
-A fix helps only when it arrives. Most people do not update by hand, so what counts is whether something does it for you. This page is about whether something keeps your Flatpak apps and snaps updated, and about setting it up where nothing does. The program looks at the effect, not at which tool does the work: are updates waiting, and has anything been installed lately?
+A security fix helps only if it actually arrives on your computer. Because most people do not remember to update apps manually every week, what matters is whether something updates them for you. This page explains how gAudit checks whether your **Flatpak** apps and **snaps** are being kept up to date, and how to set up automatic updates where nothing handles them yet. gAudit checks the real effect on the system—whether updates are waiting and whether anything was updated recently—rather than trusting a single app's settings.
 
 ## What you can do
 
-**Flatpak apps.** If the report says that nothing updates them, open the row. It leads to a page that offers a timer, with four fixed choices: every day, about every two days, every week or about every two weeks. Every week is suggested.
+**Flatpak apps.** If gAudit reports that nothing updates your Flatpak apps, open that row. It takes you to a setup page offering an update timer with four fixed schedules: every day, about every two days, every week, or about every two weeks. *Every week* is suggested by default.
 
-Know this before you set a timer: Flatpak installs an update even when it gives the app new permissions, and it has no way to hold those back. That is why the report shows what each app may reach, and why the page says so too.
+Keep one limitation in mind before enabling a timer: Flatpak installs updates even when a new version requests additional permissions, and it has no option to hold those updates back. That is why gAudit's Flatpak report shows what every app can reach, and why the timer page notes this clearly too.
 
-With that in mind, choose how often, and press *Apply* to set it up. *Undo* puts back what the page opened with. Flatpak keeps apps installed for you only apart from apps installed for all users of the computer. The timer for your own apps runs as you. The timer for the apps installed for all users runs as the system, so it asks for your administrator password.
+With that in mind, pick how often you want Flatpak to update and press *Apply*. *Undo* restores whatever was configured when you opened the page. Flatpak separates apps installed *for you only* from apps installed *for all users* of the computer: the timer for your own apps runs under your user account, while the timer for system-wide apps runs as the system and waits until you grant **administrator rights** with the switch in gAudit's header bar.
 
-To update right now, the page shows `flatpak update` to copy into a terminal.
+To update right away, the page also shows `flatpak update` to copy into a terminal.
 
-**Snaps.** There is nothing to set up, because snapd, the service that installs and runs snaps, refreshes them by itself. If the report says snapd does not answer, nothing is updating the snaps until it runs again. You can update by hand meanwhile with `sudo snap refresh`.
+**Snaps.** Nothing needs to be configured here, because `snapd` (the service that manages snaps) updates—or **refreshes**—them automatically. If gAudit reports that `snapd` is not responding, snaps are not being updated until the service runs again. In the meantime, you can update manually with `sudo snap refresh`.
 
-## Why it works like this
+## How gAudit checks this
 
-Flatpak has no timer of its own. GNOME Software and KDE's Discover update Flatpak apps while they run, but not every system has one, and Ubuntu's App Center updates snaps only. The program therefore reads what is waiting and when anything was last installed. Updates that have waited for more than two weeks, with nothing installed in that time, are a warning whatever is set up, since that is the effect not happening. Nothing set up, with nothing waiting, is a recommendation. When it is seen to happen, the report says what does it.
+Flatpak includes no built-in update timer of its own. Desktop stores such as GNOME Software and KDE Discover update Flatpak apps while they are running, but not every system uses them (Ubuntu's App Center, for instance, updates snaps only). gAudit therefore checks whether updates are waiting and when any Flatpak app or runtime was last installed or updated. If updates have been waiting for more than two weeks with no updates installed in that time, gAudit raises a **warning** regardless of what timer or store is configured, because updates are clearly not happening. If nothing is configured to update Flatpak apps and none are waiting yet, gAudit shows a **recommendation** (a suggestion rather than a warning). When automatic updates are working, the report shows which tool or timer handles them.
 
-For snaps the program checks that snapd answers, that something was refreshed within the last week, and that refreshes are not held back for every snap, and warns when one of these fails. Packages from the distribution's own software sources are updated by another mechanism, covered under [[Updates]].
+For snaps, gAudit checks that `snapd` responds, that at least one snap was refreshed within the past week, and that automatic refreshes are not paused system-wide, raising a warning if any of those checks fail. Updates for regular system packages from your distribution's **software sources** use a separate mechanism, covered in [[Updates]].

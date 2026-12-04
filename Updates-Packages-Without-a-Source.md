@@ -1,55 +1,55 @@
-An installed package that no **software source** offers gets no updates. (A software source is a place the system fetches packages and updates from; see [[Software Sources|Updates-Software-Sources]].) Such a package stays at the version it has, also when a security fix comes out. It usually still works, which is why it goes unnoticed for years.
+An installed **package** (a program and its files) that no **software source** offers receives no updates. (A software source is where your system fetches packages and updates; see [[Software Sources|Updates-Software-Sources]].) Without a source, the package stays at the same version indefinitely, even when a security fix comes out. Because it usually keeps working, it can go unnoticed for years.
 
-gAudit finds such packages by comparing what is installed with the lists of what your software sources offer, the same way the package manager does (including any **pinning**, rules you may have set up about which source to prefer).
+gAudit finds these packages in its **Updates** check by comparing what is installed with the package lists fetched from your software sources, using the same rules as your **package manager**—including any **pinning** (rules you may have set up to prefer one source over another).
 
-gAudit sorts them into groups, because the reason matters for what you can do. The report shows a row per group, and each row leads to a page listing that group's packages. Home shows one summary row.
+The program sorts these packages into groups, because the reason a package has no source determines what you can do about it. The Updates report shows one row per group, and each row opens a list of the packages in that group. On gAudit's **Home** page, they are combined into one summary row.
 
-Versioned kernel packages are left out: old kernels are kept on purpose, as a fallback if a new one does not start.
+Versioned Linux kernel packages are excluded: older kernels are kept on purpose as a fallback in case a new kernel fails to start.
 
-*The aim:* that nothing on the computer quietly falls out of date without anyone knowing.
+*The aim:* nothing on your computer quietly falls out of date without your knowing.
 
 ## Newer than the software source
 
-A source offers the package, but only in a lower version than the one installed. No update reaches it until the source passes that version, which may be never. This is the group that matters most.
+A software source offers this package, but only in an older version than the one you have installed. No update will reach it until the source catches up and passes that version—which may never happen. This is the group that matters most.
 
-*Example:* a program downloaded from its own website (OpenRGB was one) is often newer than the version Ubuntu offers. The system then keeps the downloaded one and never updates it.
+*Example:* a program downloaded from its own website (OpenRGB used to be one) is often newer than the version in Ubuntu's archive. The system then keeps the downloaded version and never updates it.
 
-*What you can do:* get the program from a source that keeps it up to date: the maker's own software source if it has one, or a Flatpak or snap. Whether the downloaded package should then go is your call; see *What helps you judge a package* below.
+*What you can do:* install the program from a source that keeps it up to date—the developer's own software source if one exists, or a Flatpak or snap. Whether to remove the downloaded package afterward is your call; see *What helps you judge a package* below.
 
 ## Probably left over from an older release
 
-The distribution made the package, but no longer offers it. This usually happens after a **release upgrade** (moving to a new version of the distribution, such as Ubuntu 26.04 to 26.10), when a package is dropped from the new release. gAudit tells this group apart by who made the package, which is a rule of thumb, hence *probably*.
+The distribution originally built this package, but no longer offers it. This usually happens after a **release upgrade** (moving to a newer version of the distribution, such as Ubuntu 26.04 to 26.10), when a package is dropped from the new release. gAudit identifies this group by looking at who maintains the package, which is a rule of thumb—that is why the label says *probably*.
 
-*What you can do:* often nothing urgent. What the list says about each package (below) helps you judge whether it is still needed. gAudit does not decide that for you.
+*What you can do:* often nothing urgent. The details listed for each package (described below) help you decide whether you still need it. The program does not make that decision for you.
 
 ## From other places
 
-No software source this computer has fetched lists from offers the package. It may be a package you downloaded, or come from a source that is set up but cannot be read (see [[Software Sources|Updates-Software-Sources]]).
+None of the software sources this computer has fetched lists from offers the package. It may be a package you downloaded manually, or it may belong to a source that is configured but currently unreadable (see [[Software Sources|Updates-Software-Sources]]).
 
-*What you can do:* check the *Where updates come from* section of the report first: a source that cannot be read is often the cause, and fixing it brings the updates back.
+*What you can do:* check the *Where updates come from* section of the report first. An unreadable software source is often the cause, and fixing it brings updates back.
 
 ## Updates kept from the release before
 
-The distribution made an update for the release you had before (for example a security fix for Ubuntu 26.04), you installed it, and then upgraded. The new release shipped an older version of the same package, so the update stays until the new release passes it.
+Your distribution issued an update for your previous release (for example, a security fix for Ubuntu 26.04), you installed it, and then you upgraded to a new release. Because the new release shipped an older version number of that package, the previous update stays installed until the new release issues a newer version.
 
-*Example:* `libx11-6 2:1.8.13-1ubuntu0.1`, an update for Ubuntu 26.04, stays after upgrading to 26.10, which has `2:1.8.13-1`.
+*Example:* `libx11-6 2:1.8.13-1ubuntu0.1`, an update for Ubuntu 26.04, stays installed after upgrading to 26.10, which shipped with `2:1.8.13-1`.
 
-This is **not a problem**, so it is a recommendation and not counted on Home. Such an update may carry a security fix or a bug fix the new release does not have yet. Which of the two cannot be told from the computer, because the package manager does not record where a package came from, and the old release's lists are gone after the upgrade. gAudit recognises these by four signs together: newer than the source, made by the distribution, versioned the way updates are, and installed before the last release upgrade. Hence *probably*.
+This is **not a problem**, so gAudit shows it as a **recommendation** (a note rather than a warning) and does not count it on Home. That kept update may include a security fix or bug fix the new release does not have yet. It is impossible to tell which from the computer alone, because the package manager does not record where a package came from, and the old release's package lists are gone after the upgrade. The program recognizes these packages using four clues together: the installed version is newer than the source, it was built by the distribution, it uses the distribution's update version format, and it was installed before the last release upgrade. Again, that is why it says *probably*.
 
-*What you can do:* nothing. When the new release gets its own update, it will replace the old one by itself.
+*What you can do:* nothing. Once the new release gets its own update, it will replace the older one automatically.
 
 ## Not in these groups
 
-Some packages without a source are shown elsewhere, because they are kept up to date in another way, or because there is more to say about them: see [[Programs You Update Yourself|Updates-Programs-You-Update-Yourself]] (Zoom, Discord, NVIDIA CUDA, ClamUI's helper).
+Some packages without a source are listed separately because they are kept current another way or need extra explanation: see [[Programs You Update Yourself|Updates-Programs-You-Update-Yourself]] (covering Zoom, Discord, NVIDIA CUDA, and ClamUI's helper).
 
 ## What helps you judge a package
 
-Removing a package can break something, so for each package the list shows what can be found out, never advice:
+Removing a package can break other software, so for each package in these lists, gAudit shows only helpful facts—never advice to remove it:
 
-- **Probably replaced by a Flatpak or snap**: the same program is installed that way too, so the old package may no longer be needed;
-- **What depends on it**: how many installed packages need it, and the first of them. For a program you start yourself, nothing depending on it is normal, so that is not said;
-- **Installed on purpose or as a dependency** (pulled in because something else needed it);
+- **Probably replaced by a Flatpak or snap**: the same program is installed as a Flatpak or snap as well, so the old package may no longer be needed;
+- **What depends on it**: how many installed packages rely on it, along with the first few names. For an app you launch yourself, having nothing depend on it is normal, so that is omitted;
+- **Installed on purpose or as a dependency** (pulled in automatically because another package needed it);
 - **When it was last installed or updated**;
-- **Built for an older release**, when its version says so, and the software source it **probably came from** (one switched off when the release was upgraded).
+- **Built for an older release**, if its version number shows it, along with the software source it **probably came from** (such as one disabled during a release upgrade).
 
-gAudit does not suggest removing packages. Taking one out can break what depends on it, and gAudit cannot yet track what a removal takes with it and undo it. If you remove one yourself, do it one package at a time, and check that everything still works before the next.
+gAudit never recommends removing packages. Uninstalling one can take other software with it, and the program cannot yet track and undo those removals. If you decide to remove a package yourself, remove one at a time and check that everything still works before moving on to the next.

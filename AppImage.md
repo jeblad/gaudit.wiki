@@ -1,35 +1,35 @@
-## What AppImage is here
+## What AppImage checks
 
-AppImage looks for AppImages on your computer and says how old each one is. An AppImage is a program in a single file that you download and run. The check reads the files and runs none of them, and it asks nobody over the network.
+The **AppImage** check in gAudit searches common folders on your computer for AppImages and reports how old each copy is. An **AppImage** is an application distributed as a single file that you download and run directly. gAudit inspects these files without running any of them and without making any network requests.
 
-## The problem it is meant to solve
+## The problem it addresses
 
-An AppImage stands on its own. Nothing updates it, and nothing checks it for you. It carries its own copies of the libraries it needs, and those grow old without anyone noticing. It also runs with all your rights, with no sandbox around it. The older an AppImage is, the more fixes it has missed. The check does not judge the program. It tells you how old your copy is, so you can decide whether to look for a newer one.
+An AppImage stands completely on its own: nothing updates it automatically, and nothing checks it for you. Each AppImage bundles its own copies of the libraries it needs, which quietly grow outdated over time, and it runs with all your user permissions and no **sandbox** (isolation boundary) around it. The older an AppImage is, the more security fixes it has likely missed. gAudit does not judge the application itself—it tells you how old your copy is so you can decide whether to look for a newer version.
 
-## The systems it uses
+## How AppImages work
 
-An AppImage is one file. Inside it is the program together with the libraries it needs, packed as a small filesystem. That is why it runs on most systems without being installed, and also why the system's usual way of keeping software updated does not reach it.
+Inside a single AppImage file, the application and its supporting libraries are packed together as a small filesystem. That is why it can run on most Linux distributions without being installed—and why your system's normal update mechanism never reaches it.
 
-The check also reads a few small files inside the AppImage, without running it: the name and version from its desktop entry, the home page from its metainfo, and for programs made with Electron the GitHub project they name for their own updates. What a file says is shown as the file says it.
+gAudit reads a few small metadata files from inside the AppImage without executing it: the application name and version from its desktop entry, the home page from its metainfo, and—for applications built with Electron—the GitHub project they list for updates. Whatever the file states is displayed as written.
 
-The file records when it was built. The check reads that date from inside the file. It does not use the date of the file itself, since copying or downloading changes that.
+Each AppImage also stores a build date inside the file. gAudit reads that internal date rather than the file's modification time on disk, since downloading or copying a file changes its disk timestamp.
 
-An AppImage can also carry **update information**, an address that a tool for updating AppImages can use, and a **signature**. The report says when a file lacks either one, and says what each file has. It does not check a signature that is there. The program never runs the update: it knows nothing about the program, and there is no signature to check, so running it is your own responsibility.
+An AppImage may also contain **update information** (an address an AppImage updater tool can use) and a **signature** (a cryptographic mark showing who built the file). The report notes when either is missing and shows what each file contains. It does not automatically verify signatures inside the main report, and gAudit never runs an update tool itself: it has no built-in knowledge of these standalone apps, and without a verified signature, updating them is your responsibility.
 
-The system can keep a program updated for you when it comes as a **package** from your distribution or from its own software source, or as a **Flatpak** or a **snap**. For a program you have as an AppImage, that is usually the better choice, if it exists.
+Whenever an application is available as a **package** from your distribution or its own **software source**, or as a **Flatpak** or **snap**, your system can keep it updated automatically. Choosing one of those formats is usually better than using an AppImage, if available.
 
-## Where it looks
+## Where gAudit looks
 
-The check looks in `~/Applications`, `~/.local/bin`, `~/Downloads` and `/opt`. It looks at files directly in those folders, and in `/opt` also one folder further down. An AppImage kept anywhere else is not found, and the report says so. It looks at a file only if its name ends in `.AppImage` or the file can be run, and then it confirms by the file's own marks.
+gAudit checks `~/Applications`, `~/.local/bin`, `~/Downloads`, and `/opt`. It looks at files directly inside those folders, and in `/opt` it also checks one folder deeper. Any AppImage stored elsewhere is not included, and the report says so. It examines a file only if its name ends in `.AppImage` or it is marked executable, and then confirms that it is an AppImage from the file's internal markers.
 
 ## What the report covers
 
-Each group leads to a page about one kind of problem:
+Each section in the report links to a page about that type of finding:
 
-- [[Old AppImages|AppImage-Outdated]]: AppImages built six months ago or more, and AppImages that seem abandoned;
-- [[Older Copies Left Behind|AppImage-Older-Copies]]: older copies of a program when a newer copy is on the computer too;
-- [[AppImages Without a Signature|AppImage-Signatures]]: AppImages that nothing shows who made;
-- [[AppImages Without Update Information|AppImage-Update-Information]]: AppImages that no tool can update;
+- [[Old AppImages|AppImage-Outdated]]: AppImages built six months ago or more, and ones that appear abandoned;
+- [[Older Copies Left Behind|AppImage-Older-Copies]]: older copies of an application when a newer copy is also on the computer;
+- [[AppImages Without a Signature|AppImage-Signatures]]: AppImages with nothing proving who made them;
+- [[AppImages Without Update Information|AppImage-Update-Information]]: AppImages that no updater tool can update automatically;
 - [[AppImages With an Unknown Age|AppImage-Age-Not-Known]]: AppImages whose build date could not be read.
 
-AppImages built within the last six months are listed too, as a fact and not as a problem.
+AppImages built within the last six months are listed too, as information rather than a problem.

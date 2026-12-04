@@ -1,38 +1,38 @@
-Part of [[Cloud Services]].
+Part of [[Cloud Services|Cloud-Services]].
 
 ## The problem
 
-A folder that a cloud program keeps in step leaves your computer, and what is in it can be read by whoever can read it at the service. This page is about the programs and folders the report found, and about what is known of who can read each. It covers what to do about a row that warns of this, and not the other problems in the report, which have their own pages.
+Any folder synced by a cloud client leaves your computer, and its contents can be read by whoever has access at the service. This page explains the cloud clients and folders gAudit finds, and what it knows about who can read each one. Other issues in the Cloud Services report have their own pages.
 
 ## What you can do
 
-Start by looking at the list and asking whether you meant each of these folders to leave the computer. Then decide what you keep in the ones where the provider can read the files, and keep passwords and keys out of them, which [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]] explains. If you want a folder that is private, you can set up encryption with rclone, which makes a private disk whose files are encrypted before they leave: see [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]]. That is one way among several, and the program recommends no particular client.
+Start by reviewing the list and asking yourself whether you meant each of those folders to leave your computer. For folders where the cloud provider can read the files, decide what belongs there—and keep passwords and keys out of them, as explained in [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]]. If you want a cloud folder that stays private, you can set up encryption with **rclone** to create a private disk whose files are encrypted before leaving your computer: see [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]]. That is one option among several, and gAudit does not recommend any particular client.
 
-A row can also warn about how a program logs in. Some clients log in through their maker's own web service, so the login is made there, and the maker could then reach your files too. Where it is not documented how the login is made, the program takes it as not safe, and says only that it is not documented, never that something wrong is done. Look at the client's own documentation, or use a client that logs in straight to the provider.
+A row can also warn about how a client logs in. Some clients sign in through their developer's own web service, meaning the login passes through them and the developer could reach your files too. When a client does not document how its login works, gAudit treats it as unsafe and states that it is undocumented—never claiming wrongdoing without proof. Check the client's documentation, or use one that connects directly to your provider.
 
-A client that the system does not keep up to date is a weak point in a program that sends your files out of the computer. An **AppImage** is such a client, and the program advises against using one for this. This report cannot see how old the file is, so it only points the client out, and recommends that you change to a source that is kept up to date. An AppImage is a single file that you download and run, which is why it is tempting: nothing to install, and it works on most systems. The price is that nothing keeps it updated or checks it for you. It carries its own copies of the libraries it needs, and those grow old without anyone noticing, and it runs with all your rights, with no sandbox around it. Some can update themselves, but only if you remember to run that. A program that sends your files out of the computer is a poor place to miss a security fix. pCloud, which ships only an AppImage, is one example. The [[AppImage]] check finds AppImages on your computer and says how old each is. Where a service also offers a package from your distribution, from its own software source, or a Flatpak or snap, take that instead.
+A client that your system does not keep up to date is a weak spot for software that sends your files off the computer. Using an **AppImage** (a standalone program file you download and run manually) is one example, and gAudit advises against it here. Because this check cannot see how old an AppImage is, it points out the client and recommends switching to an automatically updated source. AppImages are convenient—there is nothing to install, and one file runs on most systems—but nothing checks or updates them for you. They bundle their own copies of libraries, which quietly grow old, and they run with all your user permissions without a **sandbox** (an isolation boundary). Some can update themselves, but only if you remember to trigger it. A program that uploads your files is a poor place to miss a security fix; pCloud, which ships only as an AppImage, is one example. The [[AppImage]] check finds AppImages on your computer and shows how old each one is. If your service also offers a package from your distribution, its own **software source**, a **Flatpak**, or a **snap**, choose that instead.
 
-## Why a row is judged as it is
+## Why a row is judged this way
 
-The program reads each program's own settings files, and never starts the program:
+gAudit reads each sync client's own settings files directly and never starts the client:
 
-| Program | Service | Where it looks |
+| Program | Service | Where gAudit looks |
 |---|---|---|
 | Dropbox | Dropbox | `~/.dropbox/info.json`, each account's folder |
 | Nextcloud | Nextcloud | `~/.config/Nextcloud/nextcloud.cfg`, also as a Flatpak |
 | ownCloud | ownCloud | `~/.config/ownCloud/owncloud.cfg` |
-| the `onedrive` client | OneDrive | `~/.config/onedrive/config`, its `sync_dir`, else `~/OneDrive` |
+| the `onedrive` client | OneDrive | `~/.config/onedrive/config` (`sync_dir`), otherwise `~/OneDrive` |
 | Insync | Google Drive, OneDrive, Dropbox | `~/Insync/<account>/<service>` |
 | pCloud | pCloud | its mount at `~/pCloudDrive` |
 | MEGAsync | MEGA | its usual folders, `~/MEGA` and `~/MEGAsync` |
 | Tresorit | Tresorit | whether it is installed |
 | jotta-cli | Jottacloud | whether it is installed |
-| rclone | any it reaches | `~/.config/rclone/rclone.conf`, each setup's name and type only, and its mounts |
+| rclone | any it reaches | `~/.config/rclone/rclone.conf` (each setup's name and type only) and its mounts |
 
-Of rclone's settings, only each setup's name and kind are read, never the rest, which holds the logins and passwords. If those settings are themselves encrypted, nothing is read, and the report says so. MEGAsync's settings are encrypted, so only its usual folders can be found, and it may use another. Tresorit and jotta-cli keep their folders where the program cannot read it, so only that they are installed is said.
+From rclone's settings, gAudit reads only each entry's name and type—never the rest of the file, which holds your logins and passwords. If `rclone.conf` is encrypted, nothing is read from it, and the report says so. MEGAsync's settings are encrypted too, so gAudit only checks its default folders and may miss a custom folder. Tresorit and `jotta-cli` keep their folder paths where gAudit cannot read them, so it reports only that they are installed.
 
-A row is a warning when the provider can read the files, which is the case when the service does not encrypt them before they leave. That holds for Dropbox, Google Drive and OneDrive on personal accounts, and for ownCloud. Where encryption is optional or not known, as with Nextcloud, which can encrypt per folder, and Jottacloud, where it has not been confirmed, the warning says that it is unclear. A row is fine when the files are encrypted before they leave: rclone's private disk, MEGA and Tresorit. On Home, each warning is one row, with the reason.
+A row is a **warning** when the provider can read the files, which is the case whenever a service does not encrypt them before upload. That applies to Dropbox, Google Drive, personal OneDrive accounts, and ownCloud. Where encryption is optional or unconfirmed—such as Nextcloud (which supports encryption per folder) and Jottacloud (where end-to-end encryption has not been confirmed)—the warning says it is unclear. A row is marked fine when files are encrypted before leaving your computer: rclone's private disk, MEGA, and Tresorit. On gAudit's **Home** page, each warning appears as one row with the reason.
 
-With rclone, each disk is judged for itself. The private disk counts as encrypted. The shareable disk is judged like any folder of that service, because a provider can read what is on it, whatever encryption is set up beside it. A setup that is not connected, which is to say not mounted, counts as encrypted when an encryption is set up over it.
+With rclone, each disk is evaluated on its own. The private disk counts as encrypted. The shareable disk is judged like any unencrypted folder for that service, because the provider can read what you put there even if an encrypted disk exists alongside it. A configured remote that is not currently mounted still counts as encrypted if encryption is configured on top of it.
 
-What is said of a service rests on its own documentation, checked by hand. It never rests on reputation or lawsuits, which say nothing about who can read the files today.
+What gAudit says about a service is based on its published documentation, verified manually. It never relies on reputation or past lawsuits, which say nothing about who can read your files today.

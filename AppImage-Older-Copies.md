@@ -2,18 +2,18 @@ Part of [[AppImage]].
 
 ## The problem
 
-When you download a newer version of an AppImage, the old file often stays where it was. Both are then on the computer, and it is easy to start the old one by mistake, for example from a shortcut, a menu entry or the downloads folder. This page is about older copies of a program when a newer copy is on the computer too, and about what you can do with them.
+When you download a newer version of an **AppImage** (a standalone application file), the older file often stays sitting where it was. With both copies on your computer, it is easy to launch the old, unpatched version by mistake from a desktop shortcut, an application menu entry, or your Downloads folder. This page explains how gAudit detects older copies alongside newer ones and what you can do about them.
 
 ## What you can do
 
-Use the newer copy. If a shortcut or a menu entry still starts the old one, change it so that it starts the new one.
+Use the newer copy. If a shortcut or menu entry still launches the older file, update it so that it points to the new version instead.
 
-The program removes nothing and does not tell you to. Whether to keep the old copy is your choice.
+gAudit never removes files and never advises you to delete them. Whether to keep or remove the old copy is up to you.
 
-## Why they are found
+## How older copies are detected
 
-The program compares file names after it leaves out what changes from one copy to the next: versions, the architecture, and git hashes. Two files that have the same name left are taken as copies of the same program, and the one built earlier, by at least a day, is the older copy. The date is read from inside the file, as for [[Old AppImages|AppImage-Outdated]].
+gAudit compares AppImage file names after stripping out the parts that change from one release to the next: version numbers, CPU architecture, and Git commit hashes. When two files share the same remaining base name, it treats them as copies of the same application, and any copy built at least one day earlier than the newest one is flagged as an older copy. Build dates are read from inside each file, as explained in [[Old AppImages|AppImage-Outdated]].
 
-This is a guess from the names. Two different programs can have names that look alike, and one program can be named differently in two places. That is why the row says that a file looks like an older copy.
+Because this match relies on file names, it is only a best guess: two unrelated applications can have similar names, and one application can be named differently across releases. That is why the report says a file *looks like* an older copy.
 
-An older copy is always a recommendation, whatever its age, since the newer copy is already on the computer. The newer copy is judged by its own age. Two files built on the same day are not older copies of each other.
+An older copy is always shown as a **recommendation** (rather than a **warning**) regardless of its age, since the newer version is already present on your computer. The newer copy is evaluated separately by its own age. Files built on the same day are not flagged as older copies of one another.

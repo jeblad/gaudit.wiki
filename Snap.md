@@ -1,27 +1,33 @@
-## What Snap is here
+## What Snap checks
 
-This check looks at the snaps installed on your computer, the apps that Canonical's Snap system installs and runs. It reads what snapd says about them and asks nobody over the network, and it changes nothing by itself.
+The **Snap** check in gAudit inspects the **snaps** (applications packaged with Canonical's Snap system) installed on your computer. gAudit reads local information directly from `snapd`, makes no network requests, and changes nothing on its own.
 
-## The problem it is meant to solve
+## The problem it addresses
 
-A snap can have flaws, like any program, and a flaw in a snap you use is a way in for whoever finds it. Snaps limit the damage by running in a **sandbox**, a boundary that keeps the snap away from the rest of your computer. That protection depends on how much the snap has been allowed to reach, and on whether it keeps getting fixes. The check tells you who can reach what, and whether the fixes still arrive. It does not judge how well a snap is made.
+Like any program, a snap can contain security flaws, and a flaw in an app you use is a potential entry point for an attacker. Snaps limit the damage by running inside a **sandbox**, a boundary that isolates the snap from the rest of your computer. How well that boundary protects you depends on what the snap has been allowed to access, and whether it still receives updates. gAudit shows what each snap can reach and whether updates are flowing; it does not judge how well a snap is built.
 
-## The systems it uses
+## How Snap works
 
-**snapd** is the service that installs snaps and keeps them updated. It gets them from the **Snap Store**, and it **refreshes** them, which is what updating is called here, by itself.
+**snapd** is the background service that installs snaps and keeps them up to date. It downloads snaps from the **Snap Store** and updates them automatically in a process Snap calls **refreshing**.
 
-A snap's reach is set by its **confinement**. A *strict* snap is kept inside its sandbox. A *classic* snap has no sandbox, and a snap in *developer mode* only logs where it breaks the rules. What a strict snap may still reach is decided by its **interfaces**, which snapd connects for it: your files, a camera, the network's settings and so on.
+A snap's level of isolation is controlled by its **confinement**:
 
-A snap stands on a **base**, a shared minimal system, and some snaps are **content snaps** that only supply files to others.
+- **Strict**: the snap is kept inside its sandbox.
+- **Classic**: the snap has no sandbox at all and runs with the same access as a traditional system program.
+- **Developer mode** (`devmode`): sandbox violations are logged rather than blocked.
+
+What a strict snap is allowed to reach outside its sandbox is decided by its **interfaces**, which `snapd` connects for it—such as access to your home folder, a camera, or network settings.
+
+Every snap also runs on top of a **base** (a minimal shared system layer), and some snaps are **content snaps** whose only job is to supply shared files to other snaps.
 
 ## What the report covers
 
-Each group leads to a page about one kind of problem:
+Each section in the report links to a page explaining that kind of finding:
 
-- [[Automatic Updates|Automatic-Updates]]: whether snapd keeps the snaps refreshed;
-- [[What a Sandbox Lets Through|What-a-Sandbox-Lets-Through]]: what each snap may reach;
-- [[Software That Lost Its Source of Updates|Software-That-Lost-Its-Source-of-Updates]]: snaps installed from a file or held back from updates;
-- [[Left Behind|Left-Behind]]: parts that no installed snap needs;
-- [[Software That Is Missing|Software-That-Is-Missing]]: when the check cannot run for lack of a library.
+- [[Automatic Updates|Automatic-Updates]]: whether `snapd` is keeping your snaps refreshed;
+- [[What a Sandbox Lets Through|What-a-Sandbox-Lets-Through]]: what files, devices, and settings each snap can reach;
+- [[Software That Lost Its Source of Updates|Software-That-Lost-Its-Source-of-Updates]]: snaps installed from a local file or held back from updates;
+- [[Left Behind|Left-Behind]]: unused bases and content snaps that no installed snap needs;
+- [[Software That Is Missing|Software-That-Is-Missing]]: shown when the check cannot run because a required library is missing.
 
-Flatpak apps get the same questions in [[Flatpak]].
+Flatpak apps are checked with similar questions under [[Flatpak]].

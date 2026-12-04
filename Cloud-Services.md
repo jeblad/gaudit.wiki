@@ -1,31 +1,31 @@
-## What Cloud Services is here
+## What Cloud Services checks
 
-Cloud Services looks for the programs on your computer that keep a folder in step with a cloud service, such as Dropbox, Google Drive, OneDrive, Nextcloud or Jottacloud, and says who can read what they send away. It reads each program's own settings and never starts the program.
+The **Cloud Services** check in gAudit looks for programs on your computer that sync folders with a cloud service—such as Dropbox, Google Drive, OneDrive, Nextcloud, or Jottacloud—and tells you who can read what they upload. gAudit reads each sync program's settings directly and never starts those programs itself.
 
-## The problem it is meant to solve
+## The problem it addresses
 
-A cloud service keeps your files on someone else's computers. That is what makes them reachable from anywhere, and it is also why the service matters: whoever runs it can read your files, unless they were encrypted on your computer before they left, with a key only you have. Most people do not know which of their folders leave the computer, where they go, or who can read them there. The program does not judge the service. It tells you which folders leave, and what is known about who can read them, so you can decide whether that suits what you keep in them.
+A cloud service stores your files on someone else's servers. That is what makes them accessible from anywhere, and it is also why it matters for security: whoever runs the service can read your files unless they are encrypted on your computer before leaving, using a key only you hold. Most people do not have a clear picture of which folders are leaving their computer, where they go, or who can read them there. gAudit does not judge the service itself. Instead, it shows which folders leave the computer and what is known about who can read them, so you can decide whether that matches what you keep in them.
 
-## The systems it uses
+## How cloud syncing works here
 
-A **cloud service** keeps your files on a company's computers, and the **provider** is whoever runs them. A **sync client** is the program on your computer that keeps a folder in step with the service: what you put in the folder is sent up, and what changes there comes back. Most services have their own, and some have clients made by others.
+A **cloud service** stores your files on a company's servers, and the **provider** is whoever operates those servers. A **sync client** is the program on your computer that keeps a local folder in sync with the service: files you put in that folder are uploaded, and remote changes are downloaded back. Most services provide their own client, and some also work with third-party clients.
 
-Whether the provider can read your files depends on the **encryption**. Some services encrypt before the files leave your computer, with a key only you hold. Most do not, and a few leave the choice to you.
+Whether the provider can read your files depends on **encryption**. A few services encrypt files before they leave your computer, using a key only you control. Most do not, and some make client-side encryption optional.
 
-**rclone** is a program that can connect to many services, and can encrypt before anything leaves. It can show a service as a folder on your computer, which is called **mounting** it. When you set up encryption with it, one account becomes two folders, called **disks** here: a *private* one whose files are encrypted before they leave, and a *shareable* one that is the account as it is.
+**rclone** is a tool that connects to many cloud services and can encrypt files before uploading them. It can also present a remote service as a folder on your computer, known as **mounting** it. When you set up encryption with rclone, one cloud account appears as two separate folders (called **disks** here): a *private* disk whose files are encrypted before leaving, and a *shareable* disk showing the account as it is.
 
-The program also looks at where the cloud folders are. Gathered under one folder, usually `~/Cloud`, the **gathering folder**, they give you one place to see what leaves.
+gAudit also checks where your cloud folders live. Keeping them gathered under a single folder—usually `~/Cloud`, called the **gathering folder**—gives you one clear place to see what leaves your computer.
 
 ## What the report covers
 
-The program looks for programs it knows, in the places where they keep their settings and folders. A program it does not know, or one set up in an unusual way, is not found. A report with nothing found therefore only means that nothing was found, and a cloud storage program may still be there. The report says so at the top, and its *Read more* brings you here.
+gAudit looks for sync clients it knows about, in the standard places where they store their settings and folders. A program it does not know, or one configured in an unusual location, will not be detected. An empty report therefore means only that gAudit found nothing it recognizes—a cloud sync program may still be installed. The report states this at the top, and its *Read more* link brings you here.
 
-Each group leads to a page about one kind of problem:
+Each section of the report links to a page about that specific issue:
 
-- [[Cloud Services on This Computer|Cloud-Services-Found]]: the programs and folders themselves, and who can read them;
-- [[Mounted at Login|Cloud-Services-Mounted-at-Login]]: folders that are connected each time you log in;
-- [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]: files at a service outside its encrypted folder;
-- [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]]: keys and stored logins that ended up in a cloud folder;
-- [[Where the Cloud Folders Are|Cloud-Services-Where-the-Folders-Are]]: whether the folders are kept in one place.
+- [[Cloud Services on This Computer|Cloud-Services-Found]]: the sync clients and folders found, and who can read their contents;
+- [[Mounted at Login|Cloud-Services-Mounted-at-Login]]: cloud folders set up to connect automatically when you log in;
+- [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]: files stored at a service outside its encrypted folder;
+- [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]]: keys and stored passwords found inside a synced cloud folder;
+- [[Where the Cloud Folders Are|Cloud-Services-Where-the-Folders-Are]]: whether your cloud folders are gathered in one place.
 
-The higher report levels add groups. Where a group behaves differently at a level, its page says so. Beside the report there is also a page that helps you set up a service with rclone: [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]].
+Higher **report levels** (chosen in gAudit's header bar) include more sections; where a section behaves differently at another level, its page explains how. Alongside the report, there is also a guide that helps you set up an encrypted service with rclone: [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]].

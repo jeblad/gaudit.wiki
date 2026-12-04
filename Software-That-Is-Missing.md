@@ -1,13 +1,13 @@
 ## The problem
 
-The program reads Flatpak and snapd with small helper programs of its own, kept apart so only they depend on the libraries involved. When such a library is not installed, the check cannot run, and the report says so in a group of its own instead of showing nothing. Nothing is wrong with your apps. The program just cannot see them yet. This page is about installing the missing library.
+gAudit inspects **Flatpak** and **snapd** through small helper tools of its own, kept separate so that only those helpers depend on the extra system libraries involved. When one of those libraries is missing on your computer, that check cannot run—so gAudit displays a message in its own group instead of silently skipping the check. Nothing is wrong with your apps; gAudit simply cannot inspect them yet. This page explains how to install the missing library.
 
 ## What you can do
 
-Open the row. The page shows the package name and the command that installs it from your distribution's own software sources, to copy and run in a terminal. Installing asks for your administrator password. Then run the check again.
+Open the row in gAudit. The page displays the package name and the command to install it from your distribution's own **software sources**, ready to copy and run in a terminal. Installing a system package requires your administrator password. Once it is installed, run the check again.
 
-The library for Flatpak is `libflatpak0`, and for snaps it is the JSON library `json-glib`. Installing a library from your distribution's own sources is an ordinary and reversible thing to do.
+The required library is `libflatpak0` for Flatpak, and the JSON library `json-glib` for snaps. Installing a standard library from your distribution's official sources is safe and easily reversible.
 
 ## Why it can be missing
 
-The Flatpak package does not depend on `libflatpak0`, so the library really can be missing even when Flatpak itself works. The same goes for snaps and `json-glib`.
+On some systems, the `flatpak` package does not depend on `libflatpak0`, so the library can genuinely be absent even when Flatpak apps work fine. The same applies to `snapd` and `json-glib`.

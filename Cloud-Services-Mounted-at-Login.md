@@ -1,21 +1,24 @@
-Part of [[Cloud Services]].
+Part of [[Cloud Services|Cloud-Services]].
 
 ## The problem
 
-rclone can show a cloud service as a folder on your computer, which is called **mounting** it. A mount you start by hand ends when you log out. Until it is mounted again, the folder is an ordinary empty folder, and whatever you put there stays on your computer, unencrypted, and is hidden when the mount comes back. This page is about the small **service file** that mounts the folder each time you log in, and about the services that rclone reaches but that nothing mounts at login.
+**rclone** (a tool for connecting to cloud storage) can display a cloud service as a folder on your computer—a setup called **mounting** it. A mount you start manually ends when you log out. Until it is mounted again, that folder is just an ordinary empty folder on your disk: anything you save there stays on your computer, unencrypted, and disappears from view once the cloud folder is mounted over it again. This page covers the small **service file** that mounts an rclone folder automatically each time you log in, as well as rclone services that have nothing mounting them at login.
 
 ## What you can do
 
-Open the row for the service file you want to change. The page shows what the file does now, and its action is the change from the state it is in: *Switch Off* when it is on, *Switch On* when it is off. *Undo* puts it back. The program runs `systemctl --user` for that one file, as you, and asks for no password.
+Open the row in gAudit's **Cloud Services** report for the service file you want to change. The page shows what the file currently does and offers the opposite action: *Switch Off* when it is enabled, or *Switch On* when it is disabled. *Undo* restores the previous state. gAudit runs `systemctl --user` for that single service file under your own account and asks for no password.
 
-Close any windows that show the folder before you switch it off, since a folder in use is let go only when nothing uses it.
+Close any file manager windows or apps viewing the folder before switching it off—a mounted folder cannot be unmounted while something is still using it.
 
-A service rclone reaches with nothing that mounts it at login is a recommendation. If you want one, use [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]], which can write the file after you press the button.
+An rclone service with nothing configured to mount it at login appears as a **recommendation** (a suggestion rather than a warning). If you want one mounted automatically, use [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]], which can create the service file once you confirm.
 
-## Why a row is judged as it is
+## Why a row is judged this way
 
-The program reads the files named `rclone-*.service` in `~/.config/systemd/user` that run `rclone mount`, finds where each mounts, whether it is **switched on**, which means started at login, and whether the folder is mounted now, from the computer's own list of mounts.
+gAudit inspects files named `rclone-*.service` in `~/.config/systemd/user` that run `rclone mount`. For each one, it checks where the service mounts, whether it is **enabled** (set to start at login), and whether that folder is currently mounted according to the system's mount list.
 
-A service file that is on and mounted is fine. One that is on but not mounted is a warning, since what you put in the folder now stays on this computer unencrypted, and the warning reaches Home. One that is off and not mounted is your choice, so it is only stated. One that is mounted now but off is a recommendation, because it will not be mounted at the next login.
+- **Enabled and mounted**: fine.
+- **Enabled but not mounted**: a **warning**, which also appears on gAudit's **Home** page, because anything you put in that folder right now stays on your computer unencrypted instead of going to your encrypted mount.
+- **Disabled and not mounted**: intentional, so gAudit lists it for information only.
+- **Mounted now, but disabled**: a **recommendation**, because it will not mount automatically the next time you log in.
 
-A service file made by the program also keeps the folder read-only while nothing is mounted, so nothing is saved there by mistake, and it clears a mount left behind before it starts again.
+A service file created by gAudit also marks the underlying mount folder read-only while nothing is mounted, so nothing can be saved there by mistake, and cleans up any stale mount left behind before starting again.

@@ -1,30 +1,30 @@
-## What Flatpak is here
+## What Flatpak checks
 
-This check looks at the apps on your computer that were installed with Flatpak, the system for installing and running apps in a sandbox. It reads what is on the computer and asks nobody over the network, and it changes nothing by itself.
+The **Flatpak** check in gAudit inspects apps installed through Flatpak, the system for installing and running Linux desktop applications inside an isolated boundary. gAudit reads only what is stored locally on your computer—it makes no network requests and changes nothing on its own.
 
-## The problem it is meant to solve
+## The problem it addresses
 
-An app can have flaws, and a flaw in an app you use is a way in for whoever finds it. Flatpak limits the damage by running each app in a **sandbox**, a boundary that keeps the app away from the rest of your computer. That protection depends on two things: how much the app has been allowed to reach, and whether the app keeps getting fixes. The check tells you who can reach what, and whether the fixes still arrive. It does not judge how well an app is made.
+Any application can have security flaws, and a flaw in an app you use gives an attacker a potential way onto your computer. Flatpak limits the damage by running each app inside a **sandbox**, a boundary that restricts what the app can touch on the rest of your system. How much protection that sandbox gives depends on two things: how wide the app's permissions are, and whether the app still receives updates. gAudit shows what each app can reach and whether fixes are still arriving. It does not judge how well an app is written.
 
-## The systems it uses
+## How Flatpak works
 
-**Flatpak** installs apps from a **remote**, a store of apps. The biggest one is **Flathub**. An app can be installed for you only, or for all users of the computer, and the report keeps the two apart.
+**Flatpak** installs apps from a **remote** (an app repository or store), the largest of which is **Flathub**. Apps can be installed either for your user account alone or system-wide for all users, and the report separates the two.
 
-An app does not carry everything it needs. It stands on a **runtime**, a shared set of libraries, and the runtime has an **end of life** when its developers stop fixing it. Every app on it then goes without security updates.
+An app does not bundle everything it needs on its own. Instead, it runs on top of a **runtime**—a shared set of system libraries. A runtime reaches its **end of life** when its maintainers stop releasing fixes for it, which leaves every app using that runtime without security updates.
 
-Each app has **permissions**: which of your files it may open, which devices it may use, and which other programs it may talk to. They come with the app, and an **override**, set by you or a tool, can add to them or take some away.
+Each app also declares **permissions**: which of your files it can read or modify, which devices it can access, and which system services it can talk to. Those defaults ship with the app, and an **override** (set by you or a permissions tool) can grant extra access or take permissions away.
 
 Flathub can also mark a publisher as **verified**.
 
 ## What the report covers
 
-Each group leads to a page about one kind of problem:
+Each section in the report links to a page explaining that kind of finding:
 
-- [[Automatic Updates|Automatic-Updates]]: whether something keeps the apps updated;
-- [[What a Sandbox Lets Through|What-a-Sandbox-Lets-Through]]: what each app may reach;
-- [[Software That Lost Its Source of Updates|Software-That-Lost-Its-Source-of-Updates]]: apps and runtimes that no longer get updates;
-- [[Left Behind|Left-Behind]]: parts that no installed app needs;
-- [[Who Published the App|Flatpak-Who-Published-the-App]]: what Flathub says of the publisher, and apps whose program comes from the vendor;
-- [[Software That Is Missing|Software-That-Is-Missing]]: when the check cannot run for lack of a library.
+- [[Automatic Updates|Automatic-Updates]]: whether something keeps your Flatpak apps updated;
+- [[What a Sandbox Lets Through|What-a-Sandbox-Lets-Through]]: what files, devices, and services each app can reach;
+- [[Software That Lost Its Source of Updates|Software-That-Lost-Its-Source-of-Updates]]: apps and runtimes that no longer receive updates;
+- [[Left Behind|Left-Behind]]: unused runtimes and support parts that no installed app needs;
+- [[Who Published the App|Flatpak-Who-Published-the-App]]: what Flathub says about the publisher, and apps that download software directly from a vendor;
+- [[Software That Is Missing|Software-That-Is-Missing]]: shown when the check cannot run because a required library is missing.
 
-Snap apps get the same questions in [[Snap]].
+Snap apps are checked with similar questions under [[Snap]].
