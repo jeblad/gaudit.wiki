@@ -1,6 +1,6 @@
 ## What Flatpak checks
 
-The **Flatpak** check in gAudit inspects apps installed through Flatpak, the system for installing and running Linux desktop applications inside an isolated boundary. gAudit reads only what is stored locally on your computer—it makes no network requests and changes nothing on its own.
+The **Flatpak** check in gAudit inspects apps installed through Flatpak, the system for installing and running Linux desktop applications inside an isolated boundary. gAudit reads only what is stored locally on your computer. It makes no network requests and changes nothing on its own.
 
 ## The problem it addresses
 
@@ -10,11 +10,11 @@ Any application can have security flaws, and a flaw in an app you use gives an a
 
 **Flatpak** installs apps from a **remote** (an app repository or store), the largest of which is **Flathub**. Apps can be installed either for your user account alone or system-wide for all users, and the report separates the two.
 
-An app does not bundle everything it needs on its own. Instead, it runs on top of a **runtime**—a shared set of system libraries. A runtime reaches its **end of life** when its maintainers stop releasing fixes for it, which leaves every app using that runtime without security updates.
+An app does not bundle everything it needs on its own. Instead, it runs on top of a **runtime**, a shared set of system libraries. A runtime reaches its **end of life** when its maintainers stop releasing fixes for it, which leaves every app using that runtime without security updates.
 
 Each app also declares **permissions**: which of your files it can read or modify, which devices it can access, and which system services it can talk to. Those defaults ship with the app, and an **override** (set by you or a permissions tool) can grant extra access or take permissions away.
 
-Flathub can also mark a publisher as **verified**.
+Flathub can also mark a publisher as **verified**. According to Flathub, this means the app is published by the original developer or an authorized party. gAudit reports the status as a fact, and it affects how wide permissions are graded. See [[Who Published the App|Flatpak-Who-Published-the-App]].
 
 ## What the report covers
 

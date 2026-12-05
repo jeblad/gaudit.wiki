@@ -1,8 +1,12 @@
-**Software sources** are where your system's **package manager** gets **packages** (programs and their files) and updates from: your distribution's own archive, along with any extra sources you have added. Each source is signed with its owner's **key**, and the system installs only what that key has signed. Adding a software source therefore means trusting whoever holds its key with full rights on your computer.
+Part of [[Updates]].
 
-A **PPA** (Personal Package Archive) is a type of software source for Ubuntu, hosted on Launchpad, where an individual or project publishes packages—often newer versions or programs Ubuntu does not ship. Its address looks like `ppa:owner/name`.
+## What software sources are
 
-In its **Updates** check, gAudit checks two things: which sources are **configured**, and which package lists the package manager has actually **fetched** from them. A source that is configured but never read delivers no updates, so both matter.
+**Software sources** are where your system's **package manager** gets **packages** (programs and their files) and updates. A source is your distribution's own archive or an extra one you have added. Each source is signed with its owner's **key**, and the system installs only what that key has signed. Adding a software source therefore means trusting whoever holds its key with full rights on your computer.
+
+A **PPA** (Personal Package Archive) is a type of software source for Ubuntu, hosted on Launchpad. An individual or project publishes packages there, often newer versions or programs Ubuntu does not ship. A PPA's address looks like `ppa:owner/name`.
+
+In its **Updates** check, gAudit checks which sources are **configured** and which package lists the package manager has actually **fetched** from them. A source that is configured but never read delivers no updates, so both matter.
 
 *The aim:* every software source you have set up actually delivers updates, and security updates come straight from your distribution.
 

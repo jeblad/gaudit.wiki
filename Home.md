@@ -28,7 +28,7 @@ Each row has a symbol in front of it:
 
 ## How much is checked
 
-The **report level**, chosen from the menu in the header bar at the top of the window, decides how much is checked when gAudit opens and whenever you pick a new level. *Quick* is the default, and it generally reads only what any regular user can read. Higher levels check more, and some checks then need **administrator rights**—the permission to read and change parts of the system that belong to everyone, not just your account. A check that needs those rights waits until you press the switch in the header bar. That switch is the only place gAudit asks for your password.
+The **report level**, chosen from the menu in the header bar at the top of the window, decides how much is checked when gAudit opens and whenever you pick a new level. *Quick* is the default, and it generally reads only what any regular user can read. Higher levels check more, and some checks then need **administrator rights**, the permission to read and change parts of the system that belong to everyone, not just your account. A check that needs those rights waits until you press the switch in the header bar. That switch is the only place gAudit asks for your password.
 
 ## Why gAudit works this way
 

@@ -12,4 +12,4 @@ You do not necessarily have to do anything. The file name often includes a versi
 
 The report row states the reason. The file may lack a build date inside it, or it may use a compression format gAudit does not read (only the two most common formats, `gzip` and `zstd`, are supported). Older "type 1" AppImages store their contents in a different format without a readable build date, and a damaged file cannot be read either.
 
-In all of these cases, gAudit reports the age as *unknown* and never guesses. Guessing from the file's disk timestamp could make an old AppImage appear new—or make a recent one appear abandoned.
+In all of these cases, gAudit reports the age as *unknown* and never guesses. Guessing from the file's disk timestamp could make an old AppImage appear new, or a recent one appear abandoned.

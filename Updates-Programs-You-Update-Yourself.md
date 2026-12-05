@@ -1,3 +1,7 @@
+Part of [[Updates]].
+
+## What this group is about
+
 Most programs on a Linux computer come from a **software source**: a place where your system's **package manager** fetches programs and updates, signed by whoever runs that source. When a program comes from a software source, the system keeps it up to date alongside everything else, and you never have to think about it.
 
 Some programs are not distributed that way. Instead, you download a **package** (the program and its files, ready to install) from the developer's website and install it yourself. Nothing updates it afterward, even when a security fix is released. gAudit recognizes a few common ones and lists them in their own group in the **Updates** report, *Programs you update yourself*.
@@ -12,7 +16,7 @@ gAudit identifies these packages by both their name *and* their creator (the mai
 
 Each one has its own page in gAudit with up to three buttons, shown in sequence:
 
-1. **Check for a New Version** asks the developer's download address what the latest version is. It sends one small request and downloads nothing. gAudit never checks over the network on its own—only when you press this button.
+1. **Check for a New Version** asks the developer's download address what the latest version is. It sends one small request and downloads nothing. gAudit never checks over the network on its own. It does so only when you press this button.
 2. **Install** appears only when a newer version is available and the developer signs its package. It downloads, verifies, and installs the package. Because installing software requires **administrator rights**, the action waits until you use the switch in the header bar and enter your password.
 3. **Install Anyway** appears only when the package verifies cleanly, but its signature uses a weaker method than expected. The page explains what was verified and what is weaker, leaving the choice to you. Use the back button if you decide not to install it.
 
@@ -59,13 +63,13 @@ Checking for and installing downloaded packages inside gAudit is meant only as a
 
 Some vendors distribute a "local" installer: a package that places a static copy of their software repository directly on your disk and configures the system to use it. Because that local copy never changes on its own, nothing installed from it ever receives updates.
 
-**Example: NVIDIA CUDA.** The *deb (local)* installer puts a repository copy in `/var/cuda-repo-<release>-<version>-local`. gAudit groups this into a single row for the product—showing how many packages came from it—rather than cluttering the report with one row per package.
+**Example: NVIDIA CUDA.** The *deb (local)* installer puts a repository copy in `/var/cuda-repo-<release>-<version>-local`. gAudit groups this into a single row for the product. The row shows how many packages came from it, so the report is not cluttered with one row per package.
 
 The page for it:
 
 - recommends NVIDIA's **network source** (the *deb (network)* installer on NVIDIA's download page) if one exists for your exact distribution release, so CUDA gets updates through the system. NVIDIA's versioned packages (such as `cuda-toolkit-13-3`) let you stay on one release line while still getting fixes;
 - tells you plainly if NVIDIA does not yet offer a network source for your release;
-- offers—only if you click for it—the source for the previous release. gAudit does not recommend that option, because a source built for an older release was tested against that older release's libraries. The choice is yours.
+- offers the source for the previous release, but only if you ask for it. gAudit does not recommend that option, because a source built for an older release was tested against that older release's libraries. The choice is yours.
 
 gAudit never downloads or installs anything for CUDA.
 
@@ -73,7 +77,7 @@ gAudit never downloads or installs anything for CUDA.
 
 ## Packages kept updated by another program
 
-Some applications install an extra system package themselves and replace it whenever the application updates. That helper package does have a source—just not the system's package manager.
+Some applications install an extra system package themselves and replace it whenever the application updates. That helper package does have a source, but not one the system's package manager uses.
 
 **Example: ClamUI.** ClamUI, a graphical interface for virus scanning, installs its own helper package (`clamui-privileged-helper`) and updates it whenever ClamUI itself is updated. gAudit marks the helper as fine as long as ClamUI is installed. If you remove ClamUI, the helper is left behind with nothing to update it, and gAudit points that out.
 
@@ -81,4 +85,4 @@ Some applications install an extra system package themselves and replace it when
 
 ## Something here looks wrong?
 
-If gAudit places a program in this group when it should not be there—or misses one that should—please [open an issue](https://github.com/jeblad/gaudit/issues) and include the package name along with the output of `dpkg -s <package> | grep -E '^(Version|Maintainer)'`.
+If gAudit places a program in this group by mistake, or misses one that belongs there, please [open an issue](https://github.com/jeblad/gaudit/issues) and include the package name along with the output of `dpkg -s <package> | grep -E '^(Version|Maintainer)'`.

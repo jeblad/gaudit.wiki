@@ -1,6 +1,6 @@
 The **Updates** check in gAudit tells you whether your computer receives updates, and whether everything installed comes from somewhere that keeps it up to date.
 
-Most security problems that affect ordinary computers were fixed long ago—on machines that simply never received the fix. Keeping updates flowing is the single most effective step you can take, and the easiest way is to let the computer check for and install them automatically every day.
+Many attacks on ordinary computers use flaws that have already been fixed. Keeping updates flowing is the single most effective step you can take, and the easiest way is to let the computer check for and install them automatically every day.
 
 ## What is checked
 
@@ -12,7 +12,7 @@ On Debian and Ubuntu, everything listed below is checked. Fedora and Arch are ch
 
 ## On Home and in the report
 
-On gAudit's **Home** page, this check shows one summary row per problem (for example, "2 security updates are waiting"), or a single row saying nothing needs attention. **Recommendations**—suggestions for choices that may be intentional—never appear on Home.
+On gAudit's **Home** page, this check shows one summary row per problem (for example, "2 security updates are waiting"), or a single row saying nothing needs attention. **Recommendations** never appear on Home. They are suggestions for choices that may be intentional.
 
 **The report** shows everything, grouped by the questions you would naturally ask, at the **report level** you have chosen in the header bar. Choosing the *Thorough* level adds a check of installed package files, which requires **administrator rights** (and therefore your password).
 
@@ -30,7 +30,7 @@ On gAudit's **Home** page, this check shows one summary row per problem (for exa
 
 - **Looking for updates** set to *never* is a warning: the computer never even learns that a security update exists.
 - **The daily jobs** being switched off is a warning, because the update settings then have no effect.
-- **Installing updates automatically** switched off is a **recommendation**, not a warning. There can be good reasons to install updates by hand—for example, on a computer where an automatic update must not interrupt your work. If that is your choice, leave it as it is; gAudit will not keep nagging you.
+- **Installing updates automatically** switched off is a **recommendation**, not a warning. There can be good reasons to install updates by hand. One example is a computer where an automatic update must not interrupt your work. If that is your choice, leave it as it is; gAudit will not keep nagging you.
 
 *What you can do:* on Ubuntu, open *Software & Updates*, go to the *Updates* tab, and choose to check for updates daily and install security updates automatically. That is the right setup for most households. The fix pages can also configure this for you (see below).
 
@@ -47,7 +47,7 @@ Programs installed from a downloaded package, such as Zoom or Discord: see [[Pro
 
 ### Package files
 
-At the *Thorough* report level, every file installed by a package is compared with the **checksum** it shipped with. A checksum is a short fingerprint of a file's contents; if even one byte changes, the checksum no longer matches. A file that has changed or gone missing raises a warning. It may be harmless—such as a program modifying one of its own files—but installed system files should generally stay untouched. Your own configuration files in `/etc` are excluded.
+At the *Thorough* report level, every file installed by a package is compared with the **checksum** it shipped with. A checksum is a short fingerprint of a file's contents; if even one byte changes, the checksum no longer matches. A file that has changed or gone missing raises a warning. It may be harmless, for example when a program modifies one of its own files. Installed system files should still generally stay untouched. Your own configuration files in `/etc` are excluded.
 
 *What you can do:* if you did not change the files yourself, reinstall the affected packages from the fix page. That restores their original files while keeping your settings.
 
@@ -55,10 +55,10 @@ At the *Thorough* report level, every file installed by a package is compared wi
 
 Every row that reports a problem opens a dedicated fix page for that issue.
 
-**Commands are shown exactly as they run.** A fix page displays the command in a field you can copy, and explains in plain language underneath what each part does—for instance, that `-y` answers yes on your behalf, and that any settings file you edited is preserved. Whether you press the run button or copy the command into a terminal, you know what will happen, and you can look the command up to learn more. On Debian and Ubuntu, the run button runs that exact command. Because it needs administrator rights, it waits until you use the switch in the header bar.
+**Commands are shown exactly as they run.** A fix page displays the command in a field you can copy, and explains in plain language underneath what each part does. For instance, `-y` answers yes on your behalf, and any settings file you edited is preserved. Whether you press the run button or copy the command into a terminal, you know what will happen, and you can look the command up to learn more. On Debian and Ubuntu, the run button runs that exact command. Because it needs administrator rights, it waits until you use the switch in the header bar.
 
 **A run button turns gray once it finishes**, regardless of the outcome, since commands like these are usually meant to run once. Reopen the page if you need to run it again.
 
 **Changes made by a system tool cannot be undone from gAudit.** A package manager runs each package's own install scripts, and not everything they do can be known ahead of time or reversed automatically. Only gAudit's own settings can be undone from inside the program:
 
-- **Installing updates automatically.** When no graphical updates app is installed, the fix page can turn on automatic installation by writing a small settings file owned by gAudit, and **Undo** removes it again. When an updates app (such as Software Updater, Synaptic, or GNOME Software) is installed, gAudit leaves the setting to that app—writing its own file would override what the app displays, so the app would no longer reflect what the system actually does.
+- **Installing updates automatically.** When no graphical updates app is installed, the fix page can turn on automatic installation by writing a small settings file owned by gAudit, and **Undo** removes it again. When an updates app (such as Software Updater, Synaptic, or GNOME Software) is installed, gAudit leaves the setting to that app. Writing its own file would override what the app displays. The app would then no longer reflect what the system actually does.

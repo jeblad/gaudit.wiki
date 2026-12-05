@@ -4,13 +4,13 @@ The **AppImage** check in gAudit searches common folders on your computer for Ap
 
 ## The problem it addresses
 
-An AppImage stands completely on its own: nothing updates it automatically, and nothing checks it for you. Each AppImage bundles its own copies of the libraries it needs, which quietly grow outdated over time, and it runs with all your user permissions and no **sandbox** (isolation boundary) around it. The older an AppImage is, the more security fixes it has likely missed. gAudit does not judge the application itself—it tells you how old your copy is so you can decide whether to look for a newer version.
+An AppImage stands completely on its own: nothing updates it automatically, and nothing checks it for you. Each AppImage bundles its own copies of the libraries it needs, which quietly grow outdated over time, and it runs with all your user permissions and no **sandbox** (isolation boundary) around it. The older an AppImage is, the more security fixes it has likely missed. gAudit does not judge the application itself, but only tells you how old your copy is. Whether to look for a newer version is up to you.
 
 ## How AppImages work
 
-Inside a single AppImage file, the application and its supporting libraries are packed together as a small filesystem. That is why it can run on most Linux distributions without being installed—and why your system's normal update mechanism never reaches it.
+Inside a single AppImage file, the application and its supporting libraries are packed together as a small filesystem. That is why it can run on most Linux distributions without being installed. It is also why your system's normal update mechanism never reaches it.
 
-gAudit reads a few small metadata files from inside the AppImage without executing it: the application name and version from its desktop entry, the home page from its metainfo, and—for applications built with Electron—the GitHub project they list for updates. Whatever the file states is displayed as written.
+gAudit reads a few small metadata files from inside the AppImage without executing it: the application name and version from its desktop entry, and the home page from its metainfo. Applications built with Electron also list a GitHub project for updates, and gAudit reads that too. Whatever the file states is displayed as written.
 
 Each AppImage also stores a build date inside the file. gAudit reads that internal date rather than the file's modification time on disk, since downloading or copying a file changes its disk timestamp.
 

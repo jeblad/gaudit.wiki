@@ -17,7 +17,7 @@ This row appears only when gAudit was started with certain **environment variabl
 These have legitimate uses. NVIDIA's CUDA, for example, asks you to set `LD_LIBRARY_PATH` so programs can find its libraries. At the same time, they are exactly what a malicious program on your account could set to inject its code into everything you launch. Since gAudit cannot tell the two apart from the variable name alone, it does two things:
 
 1. **It restarts itself without them** before opening, so they are not active while it runs. Any code they pointed to may still have executed in that first instant, which is why the row appears at all.
-2. **It inspects what they point to.** What matters is who can change the contents of those folders. If only the administrator can (the folder and every parent folder belong to root, and only root can write to them), nothing on your account could have placed code there, and the row is only a **recommendation**. If you, another user, or a group can modify it, the row is a **warning**—that is where unauthorized code could be planted.
+2. **It inspects what they point to.** What matters is who can change the contents of those folders. If only the administrator can (the folder and every parent folder belong to root, and only root can write to them), nothing on your account could have placed code there, and the row is only a **recommendation**. If you, another user, or a group can modify it, the row is a **warning**. That is where unauthorized code could be planted.
 
 Clicking the row opens a page listing each variable, every folder or file it names, and who has permission to change it.
 
@@ -29,7 +29,7 @@ The most common warning is easy to overlook: **an empty entry**. Lists like `LD_
 LD_LIBRARY_PATH=/usr/local/cuda/lib64:
 ```
 
-every program you start from a terminal searches for libraries in your current working folder before checking the system folders. That folder is usually one you own, so anything running under your account could drop a library there and have it loaded the next time you run a program from it. Tightening the folder's permissions does not help—it is still yours.
+every program you start from a terminal searches for libraries in your current working folder before checking the system folders. That folder is usually one you own, so anything running under your account could drop a library there and have it loaded the next time you run a program from it. Tightening the folder's permissions does not help because the folder is still yours.
 
 This almost always comes from a line like the following, written when the variable was originally empty:
 
@@ -71,8 +71,8 @@ If you cannot find where a variable comes from, or do not recognize what it poin
 
 ## The program's self-check
 
-At the *Thorough* **report level** (chosen in the header bar), gAudit checks itself: it verifies that its own files match the ones it was released with, and that it is running its own programs without unexpected settings or foreign code loaded. This check is performed by the small helper component of gAudit that runs with administrator rights—the part the rest of the program cannot alter—so it requires your password.
+At the *Thorough* **report level** (chosen in the header bar), gAudit checks itself: it verifies that its own files match the ones it was released with, and that it is running its own programs without unexpected settings or foreign code loaded. This check is performed by gAudit's small helper component, which runs with administrator rights and cannot be altered by the rest of the program. It therefore requires your password.
 
-Its files are checked against a list signed when gAudit was released. If a file differs, is missing, or an extra file is present that the list does not name, the row shows a warning. That is not proof of tampering—a file edited by hand, or a version installed outside the package system, produces the same result—but while it differs, gAudit's results cannot be relied upon.
+Its files are checked against a list signed when gAudit was released. If a file differs, is missing, or an extra file is present that the list does not name, the row shows a warning. That is not proof of tampering. A file edited by hand, or a version installed outside the package system, produces the same result. But while it differs, gAudit's results cannot be relied upon.
 
 A copy of gAudit built by someone else, such as a distribution's own package, has no signed release list, so its files cannot be verified this way and the row says so. A development build (run directly from where it was compiled) has no release list to compare against either; there, the row reports *Does not apply*.

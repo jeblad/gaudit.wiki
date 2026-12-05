@@ -16,7 +16,7 @@ A snap's level of isolation is controlled by its **confinement**:
 - **Classic**: the snap has no sandbox at all and runs with the same access as a traditional system program.
 - **Developer mode** (`devmode`): sandbox violations are logged rather than blocked.
 
-What a strict snap is allowed to reach outside its sandbox is decided by its **interfaces**, which `snapd` connects for it—such as access to your home folder, a camera, or network settings.
+What a strict snap is allowed to reach outside its sandbox is decided by its **interfaces**, such as access to your home folder, a camera, or network settings. `snapd` connects them for it.
 
 Every snap also runs on top of a **base** (a minimal shared system layer), and some snaps are **content snaps** whose only job is to supply shared files to other snaps.
 

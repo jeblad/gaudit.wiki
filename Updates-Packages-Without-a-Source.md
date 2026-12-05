@@ -1,6 +1,10 @@
+Part of [[Updates]].
+
+## The problem
+
 An installed **package** (a program and its files) that no **software source** offers receives no updates. (A software source is where your system fetches packages and updates; see [[Software Sources|Updates-Software-Sources]].) Without a source, the package stays at the same version indefinitely, even when a security fix comes out. Because it usually keeps working, it can go unnoticed for years.
 
-gAudit finds these packages in its **Updates** check by comparing what is installed with the package lists fetched from your software sources, using the same rules as your **package manager**—including any **pinning** (rules you may have set up to prefer one source over another).
+gAudit finds these packages in its **Updates** check by comparing what is installed with the package lists fetched from your software sources, using the same rules as your **package manager**, including any **pinning** (rules you may have set up to prefer one source over another).
 
 The program sorts these packages into groups, because the reason a package has no source determines what you can do about it. The Updates report shows one row per group, and each row opens a list of the packages in that group. On gAudit's **Home** page, they are combined into one summary row.
 
@@ -10,15 +14,15 @@ Versioned Linux kernel packages are excluded: older kernels are kept on purpose 
 
 ## Newer than the software source
 
-A software source offers this package, but only in an older version than the one you have installed. No update will reach it until the source catches up and passes that version—which may never happen. This is the group that matters most.
+A software source offers this package, but only in an older version than the one you have installed. No update will reach it until the source catches up and passes that version. That may never happen. This is the group that matters most.
 
 *Example:* a program downloaded from its own website (OpenRGB used to be one) is often newer than the version in Ubuntu's archive. The system then keeps the downloaded version and never updates it.
 
-*What you can do:* install the program from a source that keeps it up to date—the developer's own software source if one exists, or a Flatpak or snap. Whether to remove the downloaded package afterward is your call; see *What helps you judge a package* below.
+*What you can do:* install the program from a source that keeps it up to date, such as the developer's own software source (if one exists), a Flatpak or a snap. Whether to remove the downloaded package afterward is your call; see *What helps you judge a package* below.
 
 ## Probably left over from an older release
 
-The distribution originally built this package, but no longer offers it. This usually happens after a **release upgrade** (moving to a newer version of the distribution, such as Ubuntu 26.04 to 26.10), when a package is dropped from the new release. gAudit identifies this group by looking at who maintains the package, which is a rule of thumb—that is why the label says *probably*.
+The distribution originally built this package, but no longer offers it. This usually happens after a **release upgrade** (moving to a newer version of the distribution, such as Ubuntu 26.04 to 26.10), when a package is dropped from the new release. gAudit identifies this group by looking at who maintains the package. This is a rule of thumb, which is why the label says *probably*.
 
 *What you can do:* often nothing urgent. The details listed for each package (described below) help you decide whether you still need it. The program does not make that decision for you.
 
@@ -44,7 +48,7 @@ Some packages without a source are listed separately because they are kept curre
 
 ## What helps you judge a package
 
-Removing a package can break other software, so for each package in these lists, gAudit shows only helpful facts—never advice to remove it:
+Removing a package can break other software, so for each package in these lists, gAudit shows facts that help you judge it, and never advice to remove it:
 
 - **Probably replaced by a Flatpak or snap**: the same program is installed as a Flatpak or snap as well, so the old package may no longer be needed;
 - **What depends on it**: how many installed packages rely on it, along with the first few names. For an app you launch yourself, having nothing depend on it is normal, so that is omitted;

@@ -18,7 +18,7 @@ A **recommendation** is for something that may be turned off for a good reason: 
 
 ## No threat levels
 
-gAudit tells you **who can reach what**—for instance, that every account on the computer can read a file, or that nothing updates a package. It never tries to rate how likely an attack is. Judging likelihood takes knowledge about the computer, its users, and its surroundings that the program cannot have, and a guess dressed up as a number helps no one.
+gAudit tells you **who can reach what**. Examples are that every account on the computer can read a file, or that nothing updates a package. It never tries to rate how likely an attack is. Judging likelihood takes knowledge about the computer, its users, and its surroundings that the program cannot have, and a guess dressed up as a number helps no one.
 
 For the same reason, no warning is softened based on how you use the computer ("only I use it"). What is reachable is reachable.
 
@@ -26,7 +26,7 @@ For the same reason, no warning is softened based on how you use the computer ("
 
 ## "Probably" means probably
 
-Where the computer keeps no record, gAudit says *probably* and goes no further. For example, the **package manager** (the part of the system that installs and updates programs) does not record where a package came from, so "probably left over from an older release" is a rule of thumb—and the program labels it as such.
+Where the computer keeps no record, gAudit says *probably* and goes no further. For example, the **package manager** (the part of the system that installs and updates programs) does not record where a package came from, so "probably left over from an older release" is a rule of thumb, and the program labels it as such.
 
 When gAudit cannot find something out at all, it says *unknown* instead of guessing.
 
@@ -62,7 +62,7 @@ Installing a package means running its creator's scripts with full administrator
 
 An **unsigned** package is never installed through gAudit, no matter how popular the program (Discord is one example). If a signature verifies, but uses a **weaker method than expected** (Zoom's uses SHA-1), the choice is yours: the program shows what it checked and what is weaker, and offers *Install Anyway*. See [[Programs You Update Yourself|Updates-Programs-You-Update-Yourself]].
 
-When gAudit lists a creator's key, it vouches only that the key belongs to that creator—it says nothing about the software itself.
+When gAudit lists a creator's key, it vouches only that the key belongs to that creator. It says nothing about the software itself.
 
 *The aim:* nothing gains full rights on your computer through gAudit unless its origin can be verified. You can still install whatever you like yourself; gAudit simply will not do it blind.
 
@@ -74,6 +74,6 @@ gAudit does not suggest deleting files, backups, or copies of anything. When som
 
 ## Your files stay yours
 
-Reports are generated on your computer and kept in memory only while gAudit is open. When the program finds a private file that others can read, it reports only where the file is and who can reach it—never its contents.
+Reports are generated on your computer and kept in memory only while gAudit is open. When the program finds a private file that others can read, it reports only where the file is and who can reach it. It never reports what the file contains.
 
 *The aim:* checking your security should never become a way to leak it.

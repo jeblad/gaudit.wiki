@@ -1,6 +1,6 @@
 ## What Cloud Services checks
 
-The **Cloud Services** check in gAudit looks for programs on your computer that sync folders with a cloud service—such as Dropbox, Google Drive, OneDrive, Nextcloud, or Jottacloud—and tells you who can read what they upload. gAudit reads each sync program's settings directly and never starts those programs itself.
+The **Cloud Services** check in gAudit looks for programs on your computer that sync folders with a cloud service (such as Dropbox, Google Drive, OneDrive, Nextcloud, or Jottacloud) and tells you who can read what they upload. gAudit reads each sync program's settings directly and never starts those programs itself.
 
 ## The problem it addresses
 
@@ -14,11 +14,11 @@ Whether the provider can read your files depends on **encryption**. A few servic
 
 **rclone** is a tool that connects to many cloud services and can encrypt files before uploading them. It can also present a remote service as a folder on your computer, known as **mounting** it. When you set up encryption with rclone, one cloud account appears as two separate folders (called **disks** here): a *private* disk whose files are encrypted before leaving, and a *shareable* disk showing the account as it is.
 
-gAudit also checks where your cloud folders live. Keeping them gathered under a single folder—usually `~/Cloud`, called the **gathering folder**—gives you one clear place to see what leaves your computer.
+gAudit also checks where your cloud folders live. Keeping them gathered under a single folder gives you one clear place to see what leaves your computer. This folder for cloud folders is usually `~/Cloud`.
 
 ## What the report covers
 
-gAudit looks for sync clients it knows about, in the standard places where they store their settings and folders. A program it does not know, or one configured in an unusual location, will not be detected. An empty report therefore means only that gAudit found nothing it recognizes—a cloud sync program may still be installed. The report states this at the top, and its *Read more* link brings you here.
+gAudit looks for sync clients it knows about, in the standard places where they store their settings and folders. A program it does not know, or one configured in an unusual location, will not be detected. An empty report therefore means only that gAudit found nothing it recognizes. A cloud sync program may still be installed. The report states this at the top, and its *Read more* link brings you here.
 
 Each section of the report links to a page about that specific issue:
 

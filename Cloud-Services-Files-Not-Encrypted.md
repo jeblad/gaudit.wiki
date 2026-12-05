@@ -2,7 +2,7 @@ Part of [[Cloud Services|Cloud-Services]].
 
 ## The problem
 
-When you set up encryption with **rclone**, the encrypted files are stored inside a single folder at the cloud service, named `Encrypted`. Files that were already in your cloud account beforehand—or uploaded later through the service's website, official app, or another computer—sit outside that `Encrypted` folder, where the cloud provider can read them. If only your **private disk** (the folder showing your encrypted files) is mounted on your computer, you will not even see those unencrypted files locally. This page explains how gAudit checks for them and what you can do if any are found.
+When you set up encryption with **rclone**, the encrypted files are stored inside a single folder at the cloud service, named `Encrypted`. Some files sit outside that `Encrypted` folder, where the cloud provider can read them. These are files that were already in your cloud account beforehand, or that were uploaded later through the service's website, official app, or another computer. If only your **private disk** (the folder showing your encrypted files) is mounted on your computer, you will not even see those unencrypted files locally. This page explains how gAudit checks for them and what you can do if any are found.
 
 ## What you can do
 

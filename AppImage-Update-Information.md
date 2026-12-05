@@ -8,7 +8,7 @@ An **AppImage** (a standalone application file) without **update information** c
 
 Check for a newer version yourself. Switching to a **package** from your distribution or the developer's **software source**, or to a **Flatpak** or **snap**, is best because your system then keeps the application updated automatically. Otherwise, check the application's website and download the newest AppImage.
 
-The detail page for each AppImage in gAudit provides links that open in your browser when clicked: the application's home page, and its update location if one is embedded in the file. For applications built with Electron, gAudit also reads the update repository listed inside the AppImage's `app-update.yml` file. When no address is embedded at all, the page offers two web searches instead—though gAudit cannot verify which search result belongs to the official project.
+The detail page for each AppImage in gAudit provides links that open in your browser when clicked: the application's home page, and its update location if one is embedded in the file. For applications built with Electron, gAudit also reads the update repository listed inside the AppImage's `app-update.yml` file. When no address is embedded at all, the page offers two web searches instead. gAudit cannot verify which search result belongs to the official project.
 
 You can also ask the project's developers to embed update information in future releases; the standard AppImage build tools support adding it automatically.
 
@@ -18,6 +18,6 @@ The AppImage specification allows an AppImage to store a short string of update 
 
 - `zsync`: points to a direct download URL;
 - `gh-releases-zsync`: points to a project's releases on GitHub;
-- `pling-v1-zsync`: points to an entry on AppImageHub, the app directory named in the specification.
+- `pling-v1-zsync`: points to a product on appimagehub.com, a store where people other than the project may upload files. It is not the AppImage catalog at appimage.github.io, even though the names are alike.
 
-When an AppImage includes update information, gAudit reports which format it uses, and the detail page for an outdated AppImage shows the embedded string verbatim. gAudit never runs updates itself and never contacts GitHub or AppImageHub over the network. When update information is missing altogether, no updater tool knows where to look for fixes—which is why the report warns you.
+When an AppImage includes update information, gAudit reports which format it uses, and the detail page for an outdated AppImage shows the embedded string verbatim. gAudit never runs updates itself and never contacts GitHub or appimagehub.com over the network. When update information is missing altogether, no updater tool knows where to look for fixes. That is why the report warns you.

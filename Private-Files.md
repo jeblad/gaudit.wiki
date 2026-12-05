@@ -1,8 +1,8 @@
 **Private Files** is a check in gAudit that looks for passwords, keys, and similar files that someone other than you can read.
 
-On Linux, every file and folder has **permissions**: rules saying who may read it, change it, or—for a folder—open it. Permissions are set separately for the owner (usually you), for a **group** of accounts, and for everyone else on the computer. A file with overly open permissions can be read by every account on the system, including accounts used by background programs and services, without anyone noticing.
+On Linux, every file and folder has **permissions**: rules saying who may read it, change it, or, for a folder, open it. Permissions are set separately for the owner (usually you), for a **group** of accounts, and for everyone else on the computer. A file with overly open permissions can be read by every account on the system, including accounts used by background programs and services, without anyone noticing.
 
-*The aim:* what only you should read, only you can read—and fixing an exposed file takes a single click without ever costing you a file.
+*The aim:* what only you should read, only you can read. Fixing an exposed file takes a single click without ever costing you a file.
 
 ## What it looks for
 
@@ -43,7 +43,7 @@ Findings on a **network folder** are marked uncertain: the permissions visible o
 Each finding that others can reach opens its own fix page, **Make It Private**, showing the exact command to copy: `chmod go-rwx` for a file (removing read, write, and execute permissions for the group and everyone else), or `chmod go-w` for your home folder (removing write permission for others). Pressing the run button beside the command does the same thing directly:
 
 - it runs under your own account, asks for no password, and acts only on files you own;
-- it **only takes access away** from others—it can never open permissions up, no matter who triggers it;
+- it **only takes access away** from others and can never open permissions up, no matter who triggers it;
 - it opens the file without following symbolic links, so it cannot be tricked into changing a different file;
 - afterward, the file is **checked again** rather than assumed fixed, and both **Home** and the report update from the result.
 
