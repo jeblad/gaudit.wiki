@@ -19,6 +19,8 @@
   - [[No Update Information|AppImage-Update-Information]]
   - [[Unknown Age|AppImage-Age-Not-Known]]
 - [[Firewall]]
+- Backup
+  - [[Secondary Copies|Backup-Secondary-Copies]]
 - [[Cloud Services|Cloud-Services]]
   - [[On This Computer|Cloud-Services-Found]]
   - [[Mounted at Login|Cloud-Services-Mounted-at-Login]]
