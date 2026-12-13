@@ -40,7 +40,7 @@ While it is mounted this way, gAudit writes no copy to it. It refuses a stick th
 
 ### Find the copy you want
 
-The copies are in the folder `gaudit-extstore` on the stick, one folder for each. A folder is named after the backup it was made from, and holds the copy in parts (`part-0000.zst.age`, `part-0001.zst.age`, …) and a file called `manifest`. A folder without a manifest is a copy that was never finished; skip it.
+The copies are in the folder `gaudit-extstore` on the stick, one folder for each. A folder is named after the backup it was made from (with `+` and eight more letters at the end when the same backup was copied again with other folders chosen), and holds the copy in parts (`part-0000.zst.age`, `part-0001.zst.age`, …) and a file called `manifest`. A folder without a manifest is a copy that was never finished; skip it.
 
 The line `made` in the manifest says when the backup was made, in seconds since 1970. This shows it as a date:
 
