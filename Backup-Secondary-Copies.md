@@ -25,10 +25,10 @@ Choose one of these. None of them changes the copies.
 
 ```
 sudo mkdir -p /mnt/copies
-sudo mount -o ro /dev/disk/by-uuid/1234-ABCD /mnt/copies
+sudo mount -o ro,umask=022 /dev/disk/by-uuid/1234-ABCD /mnt/copies
 ```
 
-`-o ro` mounts it for reading only, so nothing can change what is on it while it is open. When you are done:
+`-o ro` mounts it for reading only, so nothing can change what is on it while it is open. `umask=022` lets you read the files without `sudo`; most sticks are formatted as FAT, which keeps no owner of its own. On an ext4 stick, leave `,umask=022` out. When you are done:
 
 ```
 sudo umount /mnt/copies
@@ -50,14 +50,14 @@ date -d @$(awk '/^made /{print $2}' manifest)
 
 ### See what a copy holds, and get files back
 
-Put the private key in a file only you can read. Run these in the copy's folder:
+Put the age private key, the `AGE-SECRET-KEY-1` line you kept when the copies were set up, in a file only you can read:
 
 ```
 umask 077
 nano ~/key.txt                     # paste the AGE-SECRET-KEY-1 line, save
 ```
 
-To list what the copy holds, without unpacking anything:
+Then run these in the copy's folder. To list what the copy holds, without unpacking anything:
 
 ```
 for p in part-*.zst.age; do age -d -i ~/key.txt "$p" || exit 1; done | zstd -d | tar -t
