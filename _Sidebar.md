@@ -19,7 +19,7 @@
   - [[No Update Information|AppImage-Update-Information]]
   - [[Unknown Age|AppImage-Age-Not-Known]]
 - [[Firewall]]
-- Backup
+- [[Backup]]
   - [[Secondary Copies|Backup-Secondary-Copies]]
 - [[Cloud Services|Cloud-Services]]
   - [[On This Computer|Cloud-Services-Found]]
