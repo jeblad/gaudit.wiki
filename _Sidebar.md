@@ -21,6 +21,7 @@
 - [[Firewall]]
 - [[Backup]]
   - [[Secondary Copies|Backup-Secondary-Copies]]
+  - [[Kept by Root|Backup-Secondary-Copies-Kept-by-Root]]
 - [[Cloud Services|Cloud-Services]]
   - [[On This Computer|Cloud-Services-Found]]
   - [[Mounted at Login|Cloud-Services-Mounted-at-Login]]

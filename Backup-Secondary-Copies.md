@@ -102,7 +102,7 @@ The same instructions are in the file `README.md` at the top of the stick, so th
 
 ### Copies in a cloud folder
 
-The copies can also go to the folder a cloud service keeps on this computer, such as one set up with Jottacloud's or Dropbox's own program, or with rclone. gAudit writes them into a folder of its own there, `gaudit-extstore`, the same parts and manifest as on a stick, and the service's program uploads them. gAudit itself needs no network for it.
+There are two ways to the cloud. Kept by root, the recommended one, has a page of its own: [[Kept by Root|Backup-Secondary-Copies-Kept-by-Root]]. This section is about the other way. The copies can also go to the folder a cloud service keeps on this computer, such as one set up with Jottacloud's or Dropbox's own program, or with rclone. gAudit writes them into a folder of its own there, `gaudit-extstore`, the same parts and manifest as on a stick, and the service's program uploads them. gAudit itself needs no network for it.
 
 A copy is written by itself, once a week, about every two weeks or once a month, as you chose, and only while the computer is on mains power. A day on battery is made up the next day. Changes you make to the pool or to the folders the copies take wait for the next run. While something waits, a run button shows at the right under the rows (*Write a Copy Now*): it runs at once and brings the pool up to date. A place you added is filled with the newest backup, a place you marked goes, and a copy with the folders you chose now is written. A notification says when it is done.
 

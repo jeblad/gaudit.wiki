@@ -17,7 +17,7 @@ A backup that is up to date says nothing of whether it can be brought back. Try 
 ## What the report covers
 
 - **Backups**: each backup that is set up, how it is made, where it goes and when it last succeeded.
-- **Secondary copies**: an extra copy kept elsewhere, on disks that take turns or in a cloud service's folder; see [[Secondary Copies|Backup-Secondary-Copies]].
+- **Secondary copies**: an extra copy kept elsewhere, on disks that take turns or in a cloud service's folder; see [[Secondary Copies|Backup-Secondary-Copies]], and for copies at a cloud service that your account cannot reach, [[Kept by Root|Backup-Secondary-Copies-Kept-by-Root]].
 - **Waiting for mains power**: backups that also run on battery.
 - **Cloud folders in backups**: cloud folders a backup takes in, which it then fetches over the network each time.
 - **Mounted in your home folder**: other disks and network folders mounted inside your home folder, which a backup may or may not take in.
