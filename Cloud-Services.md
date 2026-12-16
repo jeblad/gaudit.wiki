@@ -18,7 +18,7 @@ gAudit also checks where your cloud folders live. Keeping them gathered under a 
 
 ## What the report covers
 
-gAudit looks for sync clients it knows about, in the standard places where they store their settings and folders. A program it does not know, or one configured in an unusual location, will not be detected. An empty report therefore means only that gAudit found nothing it recognizes. A cloud sync program may still be installed. The report states this at the top, and its *Read more* link brings you here.
+gAudit looks for sync clients it knows about, in the standard places where they store their settings and folders. A program it does not know, or one configured in an unusual location, will not be detected. An empty report therefore means only that gAudit found nothing it recognizes. A cloud sync program may still be installed.
 
 Each section of the report links to a page about that specific issue:
 

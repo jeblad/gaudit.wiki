@@ -16,7 +16,7 @@ gAudit detects keys by inspecting the structure of a file's contents rather than
 
 A **cloud service** receives every file placed inside a synced folder. Those files are then accessible to the cloud provider and anyone the provider shares access with. gAudit searches your local cloud folders when running at the *Thorough* **report level** (chosen in gAudit's header bar), using the same key detection as [[Private Files|Private-Files]]. It skips them at *Quick*, since scanning large folders takes time. Folders on external disks or network mounts are skipped too, because reading them would pull files down over the network.
 
-For a service accessed through rclone, gAudit checks file names only. It does this only when you ask on that service's page, since reading file contents would download every file. Matching names like `id_ed25519`, `*.pem`, or `*.key` is only a best guess: an `id_ed25519` file might be empty, and a `.pem` file might hold only a public certificate, which the report notes. The encrypted private disk is not searched, since its contents are encrypted before leaving your computer.
+For a service accessed through rclone, gAudit checks file names only. It does this only when you ask on that service's page, since reading file contents would download every file. Matching names like `id_ed25519`, `*.pem`, or `*.key` is only a best guess: an `id_ed25519` file might be empty, and a `.pem` file might hold only a public certificate. The encrypted private disk is not searched, since its contents are encrypted before leaving your computer.
 
 How a finding is graded depends on who can read the file:
 

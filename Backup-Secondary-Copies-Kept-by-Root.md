@@ -22,7 +22,7 @@ Open the chevron on *Secondary Copies in the Cloud* in Backup's report, and pres
   rclone asks one thing at a time, and the page lists what to answer. With Jottacloud you first make a login token on its web site, which rclone trades for a lasting login. Keep the place rclone suggests, *Archive*: it is kept apart from what is synced to your computers, so the copies do not show up in your own cloud folder.
 
   Never choose *Set configuration password*. It locks rclone's file with a password, and root's upload runs by itself, with no one there to type it, so every upload would fail. The file is closed to everyone but root already.
-- **The name of the place.** Type the name you gave in rclone, a colon, and a folder of its own, for example `jotta:gaudit-copies`. gAudit refuses the top of the service: the folder must be one of its own, so gAudit can never remove anything else there.
+- **The name of the place.** Type the name you gave in rclone, a colon, and a folder of its own, for example `jotta:gaudit-extstore`. gAudit refuses the top of the service: the folder must be one of its own, so gAudit can never remove anything else there.
 - **How many, and how often.** One to four copies, written every week, about every two weeks or every month, only while the computer is on mains power.
 
 Then *Set Up* asks for the administrator password, through the switch in the header bar.
