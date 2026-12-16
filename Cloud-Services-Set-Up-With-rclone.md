@@ -16,7 +16,7 @@ Open *Set Up With rclone* alongside the Cloud Services report and choose your cl
 With encryption enabled, one cloud account appears as two folders (called **disks**):
 
 - The **private disk**, such as `Dropbox (private)`, encrypts everything before it leaves your computer.
-- The **shareable disk**, such as `Dropbox (shared folder)`, shows the account as it is: the provider can read it, and others can share files with you there.
+- The **shareable disk**, such as `Dropbox (shared)`, shows the account as it is: the provider can read it, and others can share files with you there.
 
 Each name shows clearly which disk you are saving to. gAudit never moves files between them. When something needs to become private, move it yourself in your file manager. Keep in mind that the provider may retain an older copy for a while afterward.
 
