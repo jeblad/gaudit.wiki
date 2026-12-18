@@ -32,6 +32,8 @@ The **report level**, chosen from the menu in the header bar at the top of the w
 
 ## Why gAudit works this way
 
+The words gAudit uses, and what each one means, are in the [[Glossary]].
+
 See [[Principles]] for the rules behind gAudit's choices: why it never installs a package it cannot verify, why some things are recommendations rather than warnings, why only the switch asks for your password, and more.
 
 ## The checks

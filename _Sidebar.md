@@ -2,6 +2,8 @@
 
 **[[Principles]]**
 
+**[[Glossary]]**
+
 **[[This Computer|This-Computer]]**
 
 **Checks**
