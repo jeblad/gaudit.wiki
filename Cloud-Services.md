@@ -23,6 +23,7 @@ gAudit looks for sync clients it knows about, in the standard places where they 
 Each section of the report links to a page about that specific issue:
 
 - [[Cloud Services on This Computer|Cloud-Services-Found]]: the sync clients and folders found, and who can read their contents;
+- [[The Cloud Services gAudit Knows|Cloud-Services-Known]]: the services gAudit recognizes, with what their own documentation says about each;
 - [[Mounted at Login|Cloud-Services-Mounted-at-Login]]: cloud folders set up to connect automatically when you log in;
 - [[Files Not Encrypted|Cloud-Services-Files-Not-Encrypted]]: files stored at a service outside its encrypted folder;
 - [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]]: keys and stored passwords found inside a synced cloud folder;
