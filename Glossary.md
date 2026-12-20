@@ -93,6 +93,13 @@ A small device, often plugged into a USB port, that holds a key which cannot be 
 
 A place the computer fetches programs and their updates from, signed so the computer can check where they came from. A program that has no software source gets no updates.
 
+<!-- term: runtime -->
+### Runtime
+
+A set of shared parts that a Flatpak app runs on top of, so each app need not bring them itself. It gets its updates on its own, and an app is only as up to date as the runtime under it.
+
+<!-- translators: Translate it, never keep the English word. Norwegian: "kjøretidsmiljø" (et kjøretidsmiljø, flere kjøretidsmiljøer), never "kjøretid", which is how long something runs. Where the engine that runs a program is meant, and not the parts around it, the Norwegian word is "kjøretidssystem"; gAudit has no such text so far. -->
+
 ## Words about cloud services
 
 <!-- term: synced-folder -->
