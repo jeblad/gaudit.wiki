@@ -29,4 +29,4 @@ Each section of the report links to a page about that specific issue:
 - [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]]: keys and stored passwords found inside a synced cloud folder;
 - [[Where the Cloud Folders Are|Cloud-Services-Where-the-Folders-Are]]: whether your cloud folders are gathered in one place.
 
-Higher **report levels** (chosen in gAudit's header bar) include more sections; where a section behaves differently at another level, its page explains how. Alongside the report, there is also a guide that helps you set up an encrypted service with rclone: [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]].
+Higher [[report levels|Glossary#report-level]] (chosen in gAudit's [[header bar|Glossary#header-bar]]) include more sections; where a section behaves differently at another level, its page explains how. Alongside the report, there is also a guide that helps you set up an encrypted service with rclone: [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]].

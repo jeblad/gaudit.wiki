@@ -2,15 +2,15 @@ Part of [[AppImage]].
 
 ## The problem
 
-An **AppImage** (a standalone application file) without a **signature** gives you no cryptographic proof of who built it or whether it is unchanged since it was published. You have only the word of whichever website you downloaded it from. This page explains why gAudit marks unsigned AppImages as a **warning** (even though many AppImages do not include a signature) and what you can do instead.
+An **AppImage** (a standalone application file) without a [[signature|Glossary#signature]] gives you no cryptographic proof of who built it or whether it is unchanged since it was published. You have only the word of whichever website you downloaded it from. This page explains why gAudit marks unsigned AppImages as a **warning** (even though many AppImages do not include a signature) and what you can do instead.
 
 ## What you can do
 
 Ask the project to sign its AppImage releases, or switch to a package format where your system verifies the publisher automatically: a **package** from your distribution or the developer's **software source**, or a **Flatpak** or **snap**.
 
-If the project publishes a **checksum** (a short fingerprint of the file's contents), you can compare it with your downloaded file. Each AppImage detail page in gAudit provides a `sha256sum` command you can copy to print the file's checksum. A matching checksum confirms the file is the one the project published, provided you fetched the checksum from a source you trust. A checksum listed on the exact same download page as an untrusted mirror proves little, since anyone who can replace the file there can replace the checksum too.
+If the project publishes a [[checksum|Glossary#checksum]] (a short fingerprint of the file's contents), you can compare it with your downloaded file. Each AppImage detail page in gAudit provides a `sha256sum` command you can copy to print the file's checksum. A matching checksum confirms the file is the one the project published, provided you fetched the checksum from a source you trust. A checksum listed on the exact same download page as an untrusted mirror proves little, since anyone who can replace the file there can replace the checksum too.
 
-If you download a newer AppImage that *does* carry a signature, the detail page for the older AppImage offers a step to check it. Select the downloaded file, and gAudit verifies its signature without running the file. You can also paste a **fingerprint** (the unique ID of a signing key) from the project's official website so gAudit confirms it matches. If you do not enter a fingerprint, gAudit shows the fingerprint it found inside the file so you can compare it yourself.
+If you download a newer AppImage that *does* carry a signature, the detail page for the older AppImage offers a step to check it. Select the downloaded file, and gAudit verifies its signature without running the file. You can also paste a [[fingerprint|Glossary#fingerprint]] (the unique ID of a signing key) from the project's official website so gAudit confirms it matches. If you do not enter a fingerprint, gAudit shows the fingerprint it found inside the file so you can compare it yourself.
 
 ## Why missing signatures are a warning
 

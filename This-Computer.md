@@ -17,7 +17,7 @@ This row appears only when gAudit was started with certain **environment variabl
 These have legitimate uses. NVIDIA's CUDA, for example, asks you to set `LD_LIBRARY_PATH` so programs can find its libraries. At the same time, they are exactly what a malicious program on your account could set to inject its code into everything you launch. Since gAudit cannot tell the two apart from the variable name alone, it does two things:
 
 1. **It restarts itself without them** before opening, so they are not active while it runs. Any code they pointed to may still have executed in that first instant, which is why the row appears at all.
-2. **It inspects what they point to.** What matters is who can change the contents of those folders. If only the administrator can (the folder and every parent folder belong to root, and only root can write to them), nothing on your account could have placed code there, and the row is only a **recommendation**. If you, another user, or a group can modify it, the row is a **warning**. That is where unauthorized code could be planted.
+2. **It inspects what they point to.** What matters is who can change the contents of those folders. If only the administrator can (the folder and every parent folder belong to [[root|Glossary#root]], and only root can write to them), nothing on your account could have placed code there, and the row is only a **recommendation**. If you, another user, or a group can modify it, the row is a **warning**. That is where unauthorized code could be planted.
 
 Clicking the row opens a page listing each variable, every folder or file it names, and who has permission to change it.
 
@@ -71,7 +71,7 @@ If you cannot find where a variable comes from, or do not recognize what it poin
 
 ## The program's self-check
 
-At the *Thorough* **report level** (chosen in the header bar), gAudit checks itself: it verifies that its own files match the ones it was released with, and that it is running its own programs without unexpected settings or foreign code loaded. This check is performed by gAudit's small helper component, which runs with administrator rights and cannot be altered by the rest of the program. It therefore requires your password.
+At the *Thorough* [[report level|Glossary#report-level]] (chosen in the header bar), gAudit checks itself: it verifies that its own files match the ones it was released with, and that it is running its own programs without unexpected settings or foreign code loaded. This check is performed by gAudit's small helper component, which runs with [[administrator rights|Glossary#administrator-rights]] and cannot be altered by the rest of the program. It therefore requires your password.
 
 Its files are checked against a list signed when gAudit was released. If a file differs, is missing, or an extra file is present that the list does not name, the row shows a warning. That is not proof of tampering. A file edited by hand, or a version installed outside the package system, produces the same result. But while it differs, gAudit's results cannot be relied upon.
 

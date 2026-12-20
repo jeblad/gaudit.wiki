@@ -100,6 +100,103 @@ A set of shared parts that a Flatpak app runs on top of, so each app need not br
 
 <!-- translators: Translate it, never keep the English word. Norwegian: "kjøretidsmiljø" (et kjøretidsmiljø, flere kjøretidsmiljøer), never "kjøretid", which is how long something runs. Where the engine that runs a program is meant, and not the parts around it, the Norwegian word is "kjøretidssystem"; gAudit has no such text so far. -->
 
+<!-- term: root -->
+### Root
+
+The administrator account on Linux, with access to read and change everything on the computer. When gAudit says something is kept by root, regular user accounts cannot alter it.
+
+<!-- term: secret -->
+### Secret
+
+A file holding a key, password database, or saved login, such as an SSH private key, a KeePass database, or a `.netrc` file. In gAudit, a secret means these files specifically, not ordinary private documents.
+
+<!-- term: locked -->
+### Locked
+
+A background service masked in the system so neither Settings nor another program can start it until you unlock it again. In gAudit, locking a service is different from locking your screen or setting a password.
+
+<!-- translators: Norwegian: "låst" (for a masked service), not "skjermlås". -->
+
+<!-- term: package -->
+### Package
+
+A program and its files bundled together for your system's package manager to install, update, and remove cleanly.
+
+<!-- term: package-manager -->
+### Package manager
+
+The system tool that fetches, verifies, installs, and updates packages from software sources, such as `apt` on Debian and Ubuntu, `dnf` on Fedora, or `pacman` on Arch.
+
+<!-- term: mirror -->
+### Mirror
+
+A server, often hosted locally in your country, that holds a copy of a distribution's software archive. A mirror is fine for ordinary updates, but one that lags behind can delay security updates.
+
+<!-- translators: Norwegian: "speil". -->
+
+<!-- term: signature -->
+### Signature
+
+A cryptographic mark a developer or software source puts on a file using a secret key. Checking it proves who published the file and that nothing changed since it was signed.
+
+<!-- term: checksum -->
+### Checksum
+
+A short fingerprint calculated from a file's contents. A matching checksum proves the file is intact and matches what was listed, not who made it: anyone who can replace a file on an untrusted site can replace its checksum too.
+
+<!-- translators: Norwegian: "sjekksum". -->
+
+<!-- term: fingerprint -->
+### Fingerprint
+
+A short code that uniquely identifies a cryptographic signing key, used to verify that a key belongs to the developer or organization you expect.
+
+<!-- translators: Norwegian: "fingeravtrykk". -->
+
+<!-- term: sandbox -->
+### Sandbox
+
+A boundary around an app that restricts which files, devices, and system services it can reach if the app has a flaw or is taken over. A sandbox protects you only as far as its permissions stay narrow.
+
+<!-- translators: Norwegian: "sandkasse". Keep distinct from "playpen" ("lekegrind"), which is for gAudit's own rule engine. -->
+
+<!-- term: interface -->
+### Interface
+
+In Snap, a permission connection between a snap and part of the computer—such as your home folder, camera, or network settings—not a graphical user interface.
+
+<!-- translators: Norwegian: "grensesnitt". -->
+
+<!-- term: verified -->
+### Verified
+
+On Flathub or the Snap Store, a mark saying the app is published by its original developer or an authorized party. It does not mean the app is safe, audited, or built without community maintainers.
+
+<!-- term: extra-data -->
+### Extra data
+
+A Flatpak app whose actual program is downloaded directly from the vendor's website during installation, instead of being built by Flathub.
+
+<!-- term: override -->
+### Override
+
+A setting you or a tool added on top of a Flatpak app's defaults to grant extra access or take permissions away.
+
+<!-- term: end-of-life -->
+### End of life
+
+When maintainers stop releasing updates and security fixes for a runtime, app, or distribution release, leaving known flaws unpatched.
+
+<!-- term: tunnel -->
+### Tunnel
+
+A running program or service that forwards connections from the internet straight to a service on this computer, bypassing your router and its firewall.
+
+<!-- term: x11 -->
+### X11
+
+The older Linux display system, where an app can see keystrokes typed into other windows. The newer display system, **Wayland**, blocks apps from reading input meant for other windows.
+
 ## Words about cloud services
 
 <!-- term: synced-folder -->

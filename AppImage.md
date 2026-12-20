@@ -4,7 +4,7 @@ The **AppImage** check in gAudit searches common folders on your computer for Ap
 
 ## The problem it addresses
 
-An AppImage stands completely on its own: nothing updates it automatically, and nothing checks it for you. Each AppImage bundles its own copies of the libraries it needs, which quietly grow outdated over time, and it runs with all your user permissions and no **sandbox** (isolation boundary) around it. The older an AppImage is, the more security fixes it has likely missed. gAudit does not judge the application itself, but only tells you how old your copy is. Whether to look for a newer version is up to you.
+An AppImage stands completely on its own: nothing updates it automatically, and nothing checks it for you. Each AppImage bundles its own copies of the libraries it needs, which quietly grow outdated over time, and it runs with all your user permissions and no [[sandbox|Glossary#sandbox]] (isolation boundary) around it. The older an AppImage is, the more security fixes it has likely missed. gAudit does not judge the application itself, but only tells you how old your copy is. Whether to look for a newer version is up to you.
 
 ## How AppImages work
 
@@ -14,9 +14,9 @@ gAudit reads a few small metadata files from inside the AppImage without executi
 
 Each AppImage also stores a build date inside the file. gAudit reads that internal date rather than the file's modification time on disk, since downloading or copying a file changes its disk timestamp.
 
-An AppImage may also contain **update information** (an address an AppImage updater tool can use) and a **signature** (a cryptographic mark showing who built the file). The report notes when either is missing and shows what each file contains. It does not automatically verify signatures inside the main report, and gAudit never runs an update tool itself: it has no built-in knowledge of these standalone apps, and without a verified signature, updating them is your responsibility.
+An AppImage may also contain **update information** (an address an AppImage updater tool can use) and a [[signature|Glossary#signature]] (a cryptographic mark showing who built the file). The report notes when either is missing and shows what each file contains. It does not automatically verify signatures inside the main report, and gAudit never runs an update tool itself: it has no built-in knowledge of these standalone apps, and without a verified signature, updating them is your responsibility.
 
-Whenever an application is available as a **package** from your distribution or its own **software source**, or as a **Flatpak** or **snap**, your system can keep it updated automatically. Choosing one of those formats is usually better than using an AppImage, if available.
+Whenever an application is available as a [[package|Glossary#package]] from your distribution or its own [[software source|Glossary#software-source]], or as a **Flatpak** or **snap**, your system can keep it updated automatically. Choosing one of those formats is usually better than using an AppImage, if available.
 
 ## Where gAudit looks
 

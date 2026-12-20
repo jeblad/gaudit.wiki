@@ -47,6 +47,9 @@ See [[Principles]] for the rules behind gAudit's choices: why it never installs 
 - [[Flatpak]] and [[Snap]]: what apps can reach, and whether they are kept up to date
 - [[AppImage]]: programs distributed as a single file, and how old each copy is
 - [[Firewall]]: whether incoming traffic meets a firewall
+- [[Remote Access|Remote-Access]]: services that let another computer see, control, or log in to this computer, and your account's login keys
+- [[Shared Folders|Shared-Folders]]: what this computer shares on the local network, which sharing services can start, and secrets in shared folders
+- [[File Sharing|File-Sharing]]: peer-to-peer programs, internet tunnels, interactive file transfers, and secrets in what is shared
 - [[Cloud Services|Cloud-Services]]: programs that sync your files with a cloud service, and who can read them there
 
 Problems shared across several checks have their own pages, linked from each check: [[Automatic Updates|Automatic-Updates]], [[What a Sandbox Lets Through|What-a-Sandbox-Lets-Through]], [[Software That Lost Its Source of Updates|Software-That-Lost-Its-Source-of-Updates]], [[Left Behind|Left-Behind]], [[Software That Is Missing|Software-That-Is-Missing]], [[Who Published the App|Flatpak-Who-Published-the-App]], and [[A Secret Where Others Can Fetch It|A-Secret-Where-Others-Can-Fetch-It]].

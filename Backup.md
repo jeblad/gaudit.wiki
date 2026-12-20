@@ -4,7 +4,7 @@ The **Backup** check in gAudit looks at the backups set up on your computer: whe
 
 ## The problem it addresses
 
-A disk can fail, a computer can be stolen, and a file can be deleted or overwritten by mistake. A **backup** is a copy of your files somewhere else, made again and again, so what is lost here can be brought back. It helps only if it is made regularly, goes to another disk than the files themselves, and is still being made today. Many backups stop without anyone noticing: a program set to run on a schedule that never starts, a disk that is no longer plugged in, a run that fails night after night.
+A disk can fail, a computer can be stolen, and a file can be deleted or overwritten by mistake. A **backup** is a copy of your files somewhere else, made again and again, so what is lost here can be brought back. It helps only if it is made regularly, goes to another disk than the files themselves, and is still being made today. Many backups stop without anyone noticing: a program set to run on a schedule that never starts, a disk that is no longer [[plugged in|Glossary#plugged-in]], a run that fails night after night.
 
 ## How backups are made
 

@@ -6,13 +6,13 @@ Software stays secure through a steady flow of fixes from whoever maintains it. 
 
 gAudit never makes network requests for these checks, so it reports only what can be seen on your computer. The right step depends on the case:
 
-**A Flatpak app that has reached its end of life, or is no longer offered.** *End of life* means its maintainers have stopped issuing fixes; *no longer offered* means the store (**remote**) you installed it from has removed it. The app still works, but no security updates will arrive. Look for an alternative from an active source, and remove the old app once you have replaced it. The app's detail page explains this; removing it is your choice.
+**A Flatpak app that has reached its end of life, or is no longer offered.** [[End of life|Glossary#end-of-life]] means its maintainers have stopped issuing fixes; *no longer offered* means the store (**remote**) you installed it from has removed it. The app still works, but no security updates will arrive. Look for an alternative from an active source, and remove the old app once you have replaced it. The app's detail page explains this; removing it is your choice.
 
-**A Flatpak runtime installed from a remote that no longer carries it.** A **runtime** is the shared set of libraries an app depends on, and a **remote** is an app store such as Flathub. If another remote you already have configured offers that exact runtime, the detail page provides the command to switch it over: `flatpak install --reinstall` with the remote and runtime name.
+**A Flatpak runtime installed from a remote that no longer carries it.** A [[runtime|Glossary#runtime]] is the shared set of libraries an app depends on, and a **remote** is an app store such as Flathub. If another remote you already have configured offers that exact runtime, the detail page provides the command to switch it over: `flatpak install --reinstall` with the remote and runtime name.
 
 **An unused runtime at its end of life.** `flatpak uninstall --unused` removes unused runtimes. If Flatpak was told to keep a runtime (this is called *pinning* it), that command leaves it alone, so the page provides a separate command to remove it. See [[Left Behind|Left-Behind]] for more on removing leftover parts.
 
-**A snap installed from a local file.** A snap installed manually from a `.snap` file is never refreshed automatically and was not verified by the Snap Store. Running `sudo snap refresh --amend` switches it to track the store instead. gAudit counts locally installed snaps as a **warning**.
+**A snap installed from a local file.** A snap installed manually from a `.snap` file is never refreshed automatically and was not [[verified|Glossary#verified]] by the Snap Store. Running `sudo snap refresh --amend` switches it to track the store instead. gAudit counts locally installed snaps as a **warning**.
 
 **A snap held back from updates.** `sudo snap refresh --unhold` lifts the update hold. An indefinite hold raises a **warning**, whereas a temporary hold is only a **recommendation** (a note rather than a warning), since you may have paused updates briefly on purpose.
 

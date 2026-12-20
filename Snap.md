@@ -4,7 +4,7 @@ The **Snap** check in gAudit inspects the **snaps** (applications packaged with 
 
 ## The problem it addresses
 
-Like any program, a snap can contain security flaws, and a flaw in an app you use is a potential entry point for an attacker. Snaps limit the damage by running inside a **sandbox**, a boundary that isolates the snap from the rest of your computer. How well that boundary protects you depends on what the snap has been allowed to access, and whether it still receives updates. gAudit shows what each snap can reach and whether updates are flowing; it does not judge how well a snap is built.
+Like any program, a snap can contain security flaws, and a flaw in an app you use is a potential entry point for an attacker. Snaps limit the damage by running inside a [[sandbox|Glossary#sandbox]], a boundary that isolates the snap from the rest of your computer. How well that boundary protects you depends on what the snap has been allowed to access, and whether it still receives updates. gAudit shows what each snap can reach and whether updates are flowing; it does not judge how well a snap is built.
 
 ## How Snap works
 
@@ -16,7 +16,7 @@ A snap's level of isolation is controlled by its **confinement**:
 - **Classic**: the snap has no sandbox at all and runs with the same access as a traditional system program.
 - **Developer mode** (`devmode`): sandbox violations are logged rather than blocked.
 
-What a strict snap is allowed to reach outside its sandbox is decided by its **interfaces**, such as access to your home folder, a camera, or network settings. `snapd` connects them for it.
+What a strict snap is allowed to reach outside its sandbox is decided by its [[interfaces|Glossary#interface]], such as access to your home folder, a camera, or network settings. `snapd` connects them for it.
 
 Every snap also runs on top of a **base** (a minimal shared system layer), and some snaps are **content snaps** whose only job is to supply shared files to other snaps.
 

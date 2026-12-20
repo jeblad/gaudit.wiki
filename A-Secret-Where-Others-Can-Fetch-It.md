@@ -1,10 +1,10 @@
 ## The problem
 
-A **secret** here is any file holding a cryptographic key or password: an SSH or GnuPG key, a password database, or a file of saved logins such as `.netrc`, `.git-credentials`, or AWS keys. Such a file is harmless in a folder only you can read. It becomes a risk when it sits somewhere others can fetch it, because anyone who obtains it can use the key or try to unlock the password. This page explains how gAudit finds secrets in shared or synced locations, what it reports, and what you should do with them. Who can fetch a file depends on where it is stored, as detailed below.
+A [[secret|Glossary#secret]] here is any file holding a cryptographic key or password: an SSH or GnuPG key, a password database, or a file of saved logins such as `.netrc`, `.git-credentials`, or AWS keys. Such a file is harmless in a folder only you can read. It becomes a risk when it sits somewhere others can fetch it, because anyone who obtains it can use the key or try to unlock the password. This page explains how gAudit finds secrets in shared or synced locations, what it reports, and what you should do with them. Who can fetch a file depends on where it is stored, as detailed below.
 
 ## What you can do
 
-Move the file out of the shared or synced location into a folder that only you can access. Inside a cloud folder, you can instead move it to your **private disk**. This is an encrypted folder set up with **rclone**, where files are encrypted before leaving your computer (see [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]]). gAudit never moves files itself, so move it using your file manager.
+Move the file out of the shared or synced location into a folder that only you can access. Inside a cloud folder, you can instead move it to your [[private disk|Glossary#private-disk]]. This is an encrypted folder set up with **rclone**, where files are encrypted before leaving your computer (see [[Setting Up a Service With rclone|Cloud-Services-Set-Up-With-rclone]]). gAudit never moves files itself, so move it using your file manager.
 
 Moving the file is not enough if others may already have seen it. Cloud providers often retain previous file versions and recently deleted files for a while, and in a shared folder you cannot tell whether someone already copied the file. For a key or password, replacing it is the only way to be sure. Generate a new key or change the password.
 
@@ -14,7 +14,7 @@ gAudit detects keys by inspecting the structure of a file's contents rather than
 
 ### In cloud folders
 
-A **cloud service** receives every file placed inside a synced folder. Those files are then accessible to the cloud provider and anyone the provider shares access with. gAudit searches your local cloud folders when running at the *Thorough* **report level** (chosen in gAudit's header bar), using the same key detection as [[Private Files|Private-Files]]. It skips them at *Quick*, since scanning large folders takes time. Folders on external disks or network mounts are skipped too, because reading them would pull files down over the network.
+A **cloud service** receives every file placed inside a synced folder. Those files are then accessible to the cloud provider and anyone the provider shares access with. gAudit searches your local cloud folders when running at the *Thorough* [[report level|Glossary#report-level]] (chosen in gAudit's header bar), using the same key detection as [[Private Files|Private-Files]]. It skips them at *Quick*, since scanning large folders takes time. Folders on external disks or network mounts are skipped too, because reading them would pull files down over the network.
 
 For a service accessed through rclone, gAudit checks file names only. It does this only when you ask on that service's page, since reading file contents would download every file. Matching names like `id_ed25519`, `*.pem`, or `*.key` is only a best guess: an `id_ed25519` file might be empty, and a `.pem` file might hold only a public certificate. The encrypted private disk is not searched, since its contents are encrypted before leaving your computer.
 

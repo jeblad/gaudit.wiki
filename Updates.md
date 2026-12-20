@@ -4,7 +4,7 @@ Many attacks on ordinary computers use flaws that have already been fixed. Keepi
 
 ## What is checked
 
-On Linux, programs are installed and updated by the **package manager**: the system tool that fetches **packages** (a program and its files, ready to install) from **software sources** (see [[Software Sources|Updates-Software-Sources]]) and tracks what is installed. On Debian and Ubuntu, this is `apt`, which you may know from `sudo apt upgrade`. Two **daily jobs** run it in the background: one checks for updates, and the other installs them according to your settings.
+On Linux, programs are installed and updated by the [[package manager|Glossary#package-manager]]: the system tool that fetches [[packages|Glossary#package]] (a program and its files, ready to install) from [[software sources|Glossary#software-source]] (see [[Software Sources|Updates-Software-Sources]]) and tracks what is installed. On Debian and Ubuntu, this is `apt`, which you may know from `sudo apt upgrade`. Two **daily jobs** run it in the background: one checks for updates, and the other installs them according to your settings.
 
 gAudit reads how all of this is configured: the package manager's settings, the daily jobs, when they last ran, and which updates are waiting. It never relies on a graphical updates app (such as Software Updater) to tell it what is configured, because those apps come and go and their settings can be overridden elsewhere on the system. What matters is what the system actually does.
 
@@ -14,7 +14,7 @@ On Debian and Ubuntu, everything listed below is checked. Fedora and Arch are ch
 
 On gAudit's **Home** page, this check shows one summary row per problem (for example, "2 security updates are waiting"), or a single row saying nothing needs attention. **Recommendations** never appear on Home. They are suggestions for choices that may be intentional.
 
-**The report** shows everything, grouped by the questions you would naturally ask, at the **report level** you have chosen in the header bar. Choosing the *Thorough* level adds a check of installed package files, which requires **administrator rights** (and therefore your password).
+**The report** shows everything, grouped by the questions you would naturally ask, at the [[report level|Glossary#report-level]] you have chosen in the header bar. Choosing the *Thorough* level adds a check of installed package files, which requires [[administrator rights|Glossary#administrator-rights]] (and therefore your password).
 
 ## The report
 
@@ -36,7 +36,7 @@ On gAudit's **Home** page, this check shows one summary row per problem (for exa
 
 ### Where updates come from
 
-- **The source of security updates** should be the distribution itself. A country mirror may lag behind, so using a mirror raises a warning.
+- **The source of security updates** should be the distribution itself. A country [[mirror|Glossary#mirror]] may lag behind, so using a mirror raises a warning.
 - **Software sources** that are configured but never read, or that were switched off during a release upgrade: see [[Software Sources|Updates-Software-Sources]].
 - **Packages without a source**, which receive no updates: see [[Packages Without a Source|Updates-Packages-Without-a-Source]].
 - **Other package systems** with installed packages (for example, `rpm` on a Debian system) raise a warning: gAudit cannot see what they installed, so none of those packages are checked.
@@ -47,7 +47,7 @@ Programs installed from a downloaded package, such as Zoom or Discord: see [[Pro
 
 ### Package files
 
-At the *Thorough* report level, every file installed by a package is compared with the **checksum** it shipped with. A checksum is a short fingerprint of a file's contents; if even one byte changes, the checksum no longer matches. A file that has changed or gone missing raises a warning. It may be harmless, for example when a program modifies one of its own files. Installed system files should still generally stay untouched. Your own configuration files in `/etc` are excluded.
+At the *Thorough* report level, every file installed by a package is compared with the [[checksum|Glossary#checksum]] it shipped with. A checksum is a short fingerprint of a file's contents; if even one byte changes, the checksum no longer matches. A file that has changed or gone missing raises a warning. It may be harmless, for example when a program modifies one of its own files. Installed system files should still generally stay untouched. Your own configuration files in `/etc` are excluded.
 
 *What you can do:* if you did not change the files yourself, reinstall the affected packages from the fix page. That restores their original files while keeping your settings.
 

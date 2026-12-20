@@ -25,7 +25,7 @@ Two folders follow stricter rules because their own tools insist on them: **`~/.
 
 ## Quick checks and the thorough search
 
-At the *Quick* **report level** (the default), gAudit checks only the usual places where keys and passwords are kept. That is fast, and the report says so.
+At the *Quick* [[report level|Glossary#report-level]] (the default), gAudit checks only the usual places where keys and passwords are kept. That is fast, and the report says so.
 
 At the *Thorough* level, the check also searches your entire home folder and any extra folders you add under **Parameters** on the Private Files page:
 
