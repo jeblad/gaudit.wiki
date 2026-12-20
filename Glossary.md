@@ -79,9 +79,16 @@ A disk or USB stick put into the computer.
 <!-- term: key -->
 ### Key
 
-A secret file that proves who you are, for example when you log in to another computer with SSH. Anyone who gets a copy of the key can do the same.
+A cryptographic key (a private and public key pair, or a signing key) used to prove who you are—such as when logging in over SSH—or to check software signatures. Anyone who gets your private key can act as you.
 
 <!-- translators: Never "certificate": in SSH a certificate is something else, a key signed by an authority. -->
+
+<!-- term: key-file -->
+### Key file
+
+A file on the computer that holds a private key, such as an SSH private key file or `.pem` file. Anyone who can read the file can copy it and use the key, unlike a hardware security key.
+
+<!-- translators: Norwegian: "nøkkelfil". -->
 
 <!-- term: security-key -->
 ### Security key
@@ -108,7 +115,7 @@ The administrator account on Linux, with access to read and change everything on
 <!-- term: secret -->
 ### Secret
 
-A file holding a key, password database, or saved login, such as an SSH private key, a KeePass database, or a `.netrc` file. In gAudit, a secret means these files specifically, not ordinary private documents.
+A file holding a private key (a key file), password database, or saved login, such as an SSH key file, a KeePass database, or a `.netrc` file. In gAudit, a secret means these files specifically, not ordinary private documents.
 
 <!-- term: locked -->
 ### Locked
@@ -212,12 +219,12 @@ A folder that shows what is at a cloud service, fetching each file when it is us
 <!-- term: private-disk -->
 ### Private disk
 
-A mounted folder whose files are encrypted on this computer before they are sent, so the cloud service cannot read them. Its name ends in "(private)".
+Cloud storage mounted as a folder whose files are encrypted on this computer before they are sent, so the cloud service cannot read them. Called a disk to keep it apart from folders at the service; its name ends in "(private)".
 
 <!-- term: shareable-disk -->
 ### Shareable disk
 
-A mounted folder that shows the account at the cloud service as it is, which the service can read, and which can be shared with others. Its name ends in "(shared)".
+Cloud storage mounted as a folder that shows the account at the cloud service as it is, which the service can read, and which can be shared with others. Called a disk to keep it apart from folders at the service; its name ends in "(shared)".
 
 <!-- translators: Never "shared folder": a cloud service's own shared folders are another thing, and mixing them up is how private files get published. Norwegian: "delt" in the folder's name. -->
 

@@ -82,7 +82,7 @@ To unpack only one folder, name it at the end, the way the list above shows it: 
 for p in part-*.zst.age; do age -d -i ~/key.txt "$p" || exit 1; done | zstd -d | tar -x -C ~/restored home/you/Documents
 ```
 
-Nothing is written over: the files land in `~/restored`, and you move back what you need. When you are done, delete the key file:
+Nothing is written over: the files land in `~/restored`, and you move back what you need. When you are done, delete the [[key file|Glossary#key-file]]:
 
 ```
 rm ~/key.txt

@@ -11,7 +11,7 @@ While someone is connected from another computer, the system cannot tell them ap
 Remote Access reports how a service lets people in as facts, because what fits a workstation or a server depends on how you use it:
 
 - **Locking until needed**: [[Locking|Glossary#locked]] (masking) a service such as Remote Desktop or Remote Login stops GNOME Settings or any other program from starting it until you unlock it again. An unlocked service that is currently off shows as a [[recommendation|Glossary#recommendation]], not a warning.
-- **Keys and security keys**: A [[key|Glossary#key]] in your account's `authorized_keys` file lets anyone holding the matching private file log in without typing a password. A [[security key|Glossary#security-key]] is a hardware device that requires a physical touch—and usually a PIN or fingerprint—so copying a file is not enough.
+- **Keys and security keys**: A [[key|Glossary#key]] in your account's `authorized_keys` file lets anyone holding the matching [[key file|Glossary#key-file]] log in without typing a password. A [[security key|Glossary#security-key]] is a hardware device that requires a physical touch—and usually a PIN or fingerprint—so copying a file is not enough.
 - **Repeated password guesses**: On OpenSSH 9.8 and newer, the server slows down addresses that keep failing logins unless switched off. On older versions, or when turned off, gAudit warns if SSH accepts passwords and offers a setting file that blocks repeated failures.
 - **Exceptions and scope**: If SSH uses `Match` rules for specific users or addresses, or includes unreadable files, gAudit marks the result as **unknown** instead of guessing. Reaching this computer from outside your local network also depends on your [[Firewall]] and your router, which gAudit does not inspect or change.
 
@@ -20,4 +20,4 @@ Remote Access reports how a service lets people in as facts, because what fits a
 - **Remote Desktop**: Whether GNOME Remote Desktop is switched on or unlocked to let another computer view or control the session you are already logged in to.
 - **Remote Login**: Whether GNOME's remote login service is switched on or unlocked to let someone open a separate desktop session from the network.
 - **SSH**: Whether the OpenSSH server is installed and enabled, which login methods it requires or allows (security keys, keys, passwords, or empty passwords), whether it slows repeated failed logins, and whether `root` can log in directly.
-- **Keys for Your Account**: Counts entries in `~/.ssh/authorized_keys`, showing how many are security keys (and require a PIN or fingerprint), how many are key files, and how many gAudit could not classify.
+- **Keys for Your Account**: Counts entries in `~/.ssh/authorized_keys`, showing how many are security keys (and require a PIN or fingerprint), how many are [[key files|Glossary#key-file]], and how many gAudit could not classify.
