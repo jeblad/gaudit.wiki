@@ -45,7 +45,7 @@ Zoom signs its package. gAudit includes Zoom's key, `84C3 65D6 CC9A 4886 CA92 6B
 
 Discord also distributes its package only as a download from its website, so the system never updates it.
 
-**Discord does not sign its package.** There is no signature inside the file and none published alongside it (checked on version 1.0.169). gAudit can tell you when a newer version is out and link you to the download page, but it **never installs it**, because nothing proves who created the package.
+Discord does not sign its package. There is no signature inside the file and none published alongside it (checked on version 1.0.169). gAudit can tell you when a newer version is out and link you to the download page, but it **never installs it**, because nothing proves who created the package.
 
 This is intentional, not a bug. Installing a package runs the creator's install scripts with full administrator rights, and gAudit will only do that for packages whose origin it can verify.
 
@@ -63,7 +63,9 @@ Checking for and installing downloaded packages inside gAudit is meant only as a
 
 Some vendors distribute a "local" installer: a package that places a static copy of their software repository directly on your disk and configures the system to use it. Because that local copy never changes on its own, nothing installed from it ever receives updates.
 
-**Example: NVIDIA CUDA.** The *deb (local)* installer puts a repository copy in `/var/cuda-repo-<release>-<version>-local`. gAudit groups this into a single row for the product. The row shows how many packages came from it, so the report is not cluttered with one row per package.
+### Example: NVIDIA CUDA
+
+The *deb (local)* installer puts a repository copy in `/var/cuda-repo-<release>-<version>-local`. gAudit groups this into a single row for the product. The row shows how many packages came from it, so the report is not cluttered with one row per package.
 
 The page for it:
 
@@ -79,7 +81,9 @@ gAudit never downloads or installs anything for CUDA.
 
 Some applications install an extra system package themselves and replace it whenever the application updates. That helper package does have a source, but not one the system's package manager uses.
 
-**Example: ClamUI.** ClamUI, a graphical interface for virus scanning, installs its own helper package (`clamui-privileged-helper`) and updates it whenever ClamUI itself is updated. gAudit marks the helper as fine as long as ClamUI is installed. If you remove ClamUI, the helper is left behind with nothing to update it, and gAudit points that out.
+### Example: ClamUI
+
+ClamUI, a graphical interface for virus scanning, installs its own helper package (`clamui-privileged-helper`) and updates it whenever ClamUI itself is updated. gAudit marks the helper as fine as long as ClamUI is installed. If you remove ClamUI, the helper is left behind with nothing to update it, and gAudit points that out.
 
 *What you can do:* nothing, as long as ClamUI is installed. If you have removed ClamUI, the helper is no longer needed.
 

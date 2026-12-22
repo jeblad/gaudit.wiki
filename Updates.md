@@ -14,7 +14,7 @@ On Debian and Ubuntu, everything listed below is checked. Fedora and Arch are ch
 
 On gAudit's **Home** page, this check shows one summary row per problem (for example, "2 security updates are waiting"), or a single row saying nothing needs attention. **Recommendations** never appear on Home. They are suggestions for choices that may be intentional.
 
-**The report** shows everything, grouped by the questions you would naturally ask, at the [[report level|Glossary#report-level]] you have chosen in the header bar. Choosing the *Thorough* level adds a check of installed package files, which requires [[administrator rights|Glossary#administrator-rights]] (and therefore your password).
+The report shows everything, grouped by the questions you would naturally ask, at the [[report level|Glossary#report-level]] you have chosen in the header bar. Choosing the *Thorough* level adds a check of installed package files, which requires [[administrator rights|Glossary#administrator-rights]] (and therefore your password).
 
 ## The report
 
@@ -55,10 +55,10 @@ At the *Thorough* report level, every file installed by a package is compared wi
 
 Every row that reports a problem opens a dedicated fix page for that issue.
 
-**Commands are shown exactly as they run.** A fix page displays the command in a field you can copy, and explains in plain language underneath what each part does. For instance, `-y` answers yes on your behalf, and any settings file you edited is preserved. Whether you press the run button or copy the command into a terminal, you know what will happen, and you can look the command up to learn more. On Debian and Ubuntu, the run button runs that exact command. Because it needs administrator rights, it waits until you use the switch in the header bar.
+Commands are shown exactly as they run. A fix page displays the command in a field you can copy, and explains in plain language underneath what each part does. For instance, `-y` answers yes on your behalf, and any settings file you edited is preserved. Whether you press the run button or copy the command into a terminal, you know what will happen, and you can look the command up to learn more. On Debian and Ubuntu, the run button runs that exact command. Because it needs administrator rights, it waits until you use the switch in the header bar.
 
-**A run button turns gray once it finishes**, regardless of the outcome, since commands like these are usually meant to run once. Reopen the page if you need to run it again.
+A run button turns gray once it finishes, regardless of the outcome, since commands like these are usually meant to run once. Reopen the page if you need to run it again.
 
-**Changes made by a system tool cannot be undone from gAudit.** A package manager runs each package's own install scripts, and not everything they do can be known ahead of time or reversed automatically. Only gAudit's own settings can be undone from inside the program:
+Changes made by a system tool cannot be undone from gAudit. A package manager runs each package's own install scripts, and not everything they do can be known ahead of time or reversed automatically. Only gAudit's own settings can be undone from inside the program:
 
 - **Installing updates automatically.** When no graphical updates app is installed, the fix page can turn on automatic installation by writing a small settings file owned by gAudit, and **Undo** removes it again. When an updates app (such as Software Updater, Synaptic, or GNOME Software) is installed, gAudit leaves the setting to that app. Writing its own file would override what the app displays. The app would then no longer reflect what the system actually does.

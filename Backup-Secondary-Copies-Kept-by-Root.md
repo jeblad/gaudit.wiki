@@ -27,7 +27,7 @@ Open the chevron on *Secondary Copies in the Cloud* in Backup's report, and pres
 
 Then *Set Up* asks for the administrator password, through the switch in the header bar.
 
-**Turn on two-factor login at the service too.** Anyone who has your password for the service can empty it from a browser, and nothing on this computer can stop that. gAudit cannot see whether two-factor login is on, so check it in the service's own settings.
+Turn on two-factor login at the service too. Anyone who has your password for the service can empty it from a browser, and nothing on this computer can stop that. gAudit cannot see whether two-factor login is on, so check it in the service's own settings.
 
 ### What the report shows
 
@@ -50,7 +50,7 @@ The parts of a copy are uploaded first, and its manifest last, so a copy at the 
 
 The copies are the same as on a stick: parts encrypted with age, and a manifest. You need only the age key that gAudit showed you when the copies were set up. You do not need the backup program's passphrase.
 
-**From this computer.** The copies are kept in one file, `/var/backups/gaudit/copies.tar`. Mount it for reading only, then copy the copy you want out of it:
+From this computer, the copies are kept in one file, `/var/backups/gaudit/copies.tar`. Mount it for reading only, then copy the copy you want out of it:
 
 ```
 sudo mkdir -p /mnt/kept
@@ -68,7 +68,7 @@ sudo umount /mnt/kept
 
 Put the folder's name in place of `NAME`.
 
-**From the service.** If the computer is lost, download the copy's folder from the service, from its web page or with rclone on any computer.
+If the computer is lost, download the copy's folder from the service, from its web page or with rclone on any computer.
 
 Either way, go on from [See what a copy holds, and get files back](Backup-Secondary-Copies#see-what-a-copy-holds-and-get-files-back) in the folder you got.
 
@@ -78,11 +78,11 @@ The setup page has *Switch Off*. It stops new copies and takes away what gAudit 
 
 ## Why it works this way
 
-**Only root can reach the copies.** The folder `/var/backups/gaudit` is root's, and closed to every other account. Anyone can see that it is there, but not what is in it. The copies are written by a small program that runs as root, and uploaded by another, started by the system, never by your account. So a program on your account can neither read the copies nor change or delete them.
+Only root can reach the copies. The folder `/var/backups/gaudit` is root's, and closed to every other account. Anyone can see that it is there, but not what is in it. The copies are written by a small program that runs as root, and uploaded by another, started by the system, never by your account. So a program on your account can neither read the copies nor change or delete them.
 
-**Root has its own login at the service.** If root borrowed your login, a program on your account could use it to delete the copies at the service. With a login only root can read, it cannot. That is also why the copies go to a place of their own at the service, outside what is synced to your cloud folder.
+Root has its own login at the service. If root borrowed your login, a program on your account could use it to delete the copies at the service. With a login only root can read, it cannot. That is also why the copies go to a place of their own at the service, outside what is synced to your cloud folder.
 
-**gAudit copies, never mirrors.** The upload adds the new copy to the service and removes only a copy it put there itself, once it is gone from this computer. If the file on this computer were lost, a mirror would empty the service too; a copy does not. A copy that was rotated out before it was ever uploaded in full stays at the service, since gAudit no longer knows it as its own; delete it from the service's web page.
+gAudit copies, never mirrors. The upload adds the new copy to the service and removes only a copy it put there itself, once it is gone from this computer. If the file on this computer were lost, a mirror would empty the service too; a copy does not. A copy that was rotated out before it was ever uploaded in full stays at the service, since gAudit no longer knows it as its own; delete it from the service's web page.
 
 **What it cannot stop:**
 
@@ -90,4 +90,4 @@ The setup page has *Switch Off*. It stops new copies and takes away what gAudit 
 - Someone who has your password for the service can empty it from a browser. Two-factor login is the guard against that.
 - A program that has gone bad on your account can still spoil a *new* copy, since the copy is made from your backup. It cannot touch the copies already kept.
 
-**Room costs twice.** The copies take room both here and at the service, and the room at the service is room you pay for. While a new copy is written, there is one more here for a while. The setup page shows how much room there is before anything is set up.
+Room costs twice. The copies take room both here and at the service, and the room at the service is room you pay for. While a new copy is written, there is one more here for a while. The setup page shows how much room there is before anything is set up.

@@ -6,9 +6,13 @@ A [[sandbox|Glossary#sandbox]] confines an application within a security boundar
 
 Remove one permission at a time, then test the app after each change. If you remove something the app genuinely needs, part of it will stop working. You can then restore that permission using the command shown on the page. gAudit never alters app permissions itself.
 
-**Flatpak apps.** An app's detail page lists each permission alongside a command to remove it, such as `flatpak override --user --nofilesystem=home`. For an app that only needs to read your files without changing them, the page also provides the command to restrict it to read-only access. Running `flatpak override --user --reset` followed by the app ID resets all of your overrides for that app back to its defaults, including any you added earlier. (Flatseal is a graphical app that manages the same permissions.)
+### Flatpak apps
 
-**Snaps.** A snap's detail page lists each connected [[interface|Glossary#interface]] (permission connection) with `sudo snap disconnect <snap>:<plug>` to copy and run. This asks for your administrator password. Disconnecting only removes access. Reconnecting an interface is done with `sudo snap connect` using the same names, which the page shows for you.
+An app's detail page lists each permission alongside a command to remove it, such as `flatpak override --user --nofilesystem=home`. For an app that only needs to read your files without changing them, the page also provides the command to restrict it to read-only access. Running `flatpak override --user --reset` followed by the app ID resets all of your overrides for that app back to its defaults, including any you added earlier. (Flatseal is a graphical app that manages the same permissions.)
+
+### Snaps
+
+A snap's detail page lists each connected [[interface|Glossary#interface]] (permission connection) with `sudo snap disconnect <snap>:<plug>` to copy and run. This asks for your administrator password. Disconnecting only removes access. Reconnecting an interface is done with `sudo snap connect` using the same names, which the page shows for you.
 
 ## How permissions are graded
 

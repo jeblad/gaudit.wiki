@@ -34,7 +34,7 @@ This is shown as a **recommendation**, not a warning, because disabling them was
 
 *What you can do:* before turning a source back on, check its page (for a PPA, its page on Launchpad) to confirm it lists packages for **your exact release**. Packages for an older release will not work, nor does an empty listing for the new release. If it is not ready yet, wait and check again later.
 
-**For a PPA**, the fix page provides a step running `sudo add-apt-repository -y ppa:owner/name`. That sets up the PPA again for your current release, installs its signing key, and fetches its package lists.
+For a PPA, the fix page provides a step running `sudo add-apt-repository -y ppa:owner/name`. That sets up the PPA again for your current release, installs its signing key, and fetches its package lists.
 
 - gAudit only offers this for a PPA your computer already had and the upgrade disabled. Nothing running on your user account can trick it into adding an arbitrary PPA.
 - `add-apt-repository` exits without error even when a PPA has no readable lists for your release. Afterward, gAudit checks whether lists for your release were actually fetched. If not, the page explains that the PPA likely does not support this release yet and shows how to turn it off again in *Software & Updates* under *Other Software*. gAudit does not disable it automatically, because the file does not belong to gAudit.

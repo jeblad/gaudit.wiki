@@ -4,7 +4,9 @@ A security fix helps only if it actually arrives on your computer. Because most 
 
 ## What you can do
 
-**Flatpak apps.** If gAudit reports that nothing updates your Flatpak apps, open that row. It takes you to a setup page offering an update timer with four fixed schedules: every day, about every two days, every week, or about every two weeks. *Every week* is suggested by default.
+### Flatpak apps
+
+If gAudit reports that nothing updates your Flatpak apps, open that row. It takes you to a setup page offering an update timer with four fixed schedules: every day, about every two days, every week, or about every two weeks. *Every week* is suggested by default.
 
 Keep one limitation in mind before enabling a timer. Flatpak installs updates even when a new version requests additional permissions, and it has no option to hold those updates back. That is why gAudit's Flatpak report shows what every app can reach, and why the timer page notes this clearly too.
 
@@ -12,7 +14,9 @@ With that in mind, pick how often you want Flatpak to update and press *Apply*. 
 
 To update right away, the page also shows `flatpak update` to copy into a terminal.
 
-**Snaps.** Nothing needs to be configured here, because `snapd` (the service that manages snaps) updates, or **refreshes**, them automatically. If gAudit reports that `snapd` is not responding, snaps are not being updated until the service runs again. In the meantime, you can update manually with `sudo snap refresh`.
+### Snaps
+
+Nothing needs to be configured here, because `snapd` (the service that manages snaps) updates, or **refreshes**, them automatically. If gAudit reports that `snapd` is not responding, snaps are not being updated until the service runs again. In the meantime, you can update manually with `sudo snap refresh`.
 
 ## How gAudit checks this
 
